@@ -27,6 +27,8 @@ import { FAR, toneOf, UNIT } from './distance';
 
 /** Right between the two eyes of the upright sensor. */
 const EYE = new Vector3(505, BREADBOARD_TOP + 104, 334);
+/** The canvas is larger than the place of the circuit, so that nothing is cut off when the view leans. See `.s-stand`. */
+const ROOM = { side: 220, end: 70 };
 /** The left eye sends the sound, the right one hears it. */
 const SENDS = new Vector3(EYE.x - 96, EYE.y, EYE.z);
 const HEARS = new Vector3(EYE.x + 96, EYE.y, EYE.z);
@@ -108,7 +110,11 @@ export class Stage extends CircuitScene {
     circuit: Circuit,
     onLost: () => void,
   ) {
-    super(stand, { top: 34, bottom: 20, right: 10, left: 10 }, { onView: () => {}, onTurn: () => {}, onLost });
+    super(
+      stand,
+      { top: ROOM.end + 34, bottom: ROOM.end + 20, right: ROOM.side + 18, left: ROOM.side + 4 },
+      { onView: () => {}, onTurn: () => {}, onLost },
+    );
     // The page scrolls; the mouse only moves the ball.
     this.controls.enabled = false;
     stand.querySelector('canvas')!.style.touchAction = 'auto';
@@ -202,7 +208,9 @@ export class Stage extends CircuitScene {
       this.camera,
     );
     const hit = ray.ray.intersectPlane(new Plane(new Vector3(0, 1, 0), -EYE.y), new Vector3());
-    if (!hit || x < area.left || x > area.right || y < area.top || y > area.bottom) return null;
+    const inside =
+      x > area.left + ROOM.side - 40 && x < area.right - ROOM.side + 40 && y > area.top && y < area.bottom - ROOM.end;
+    if (!hit || !inside) return null;
     // Beside or behind the sensor the ball waits at the nearest place in front of it.
     hit.z = Math.max(hit.z, EYE.z + 22);
     hit.x = Math.max(EYE.x - 230, Math.min(EYE.x + 190, hit.x));
@@ -265,7 +273,7 @@ export class Stage extends CircuitScene {
       this.lean.lerp(wish, 1 - Math.exp(-passed * 3));
       const { target, way: from } = this.base;
       const side = new Vector3(0, 1, 0);
-      const eye = from.clone().applyAxisAngle(side, -this.lean.x * 0.5);
+      const eye = from.clone().applyAxisAngle(side, -this.lean.x * 0.3);
       eye.applyAxisAngle(new Vector3(1, 0, 0), this.lean.y * 0.14);
       this.controls.target.copy(target);
       this.camera.position.copy(target).add(eye);
@@ -274,7 +282,11 @@ export class Stage extends CircuitScene {
     }
     const seen = this.place.clone().project(this.camera);
     const { clientWidth, clientHeight } = this.stand;
-    this.label.style.transform = `translate(${((seen.x + 1) / 2) * clientWidth + 26}px, ${((1 - seen.y) / 2) * clientHeight - 20}px)`;
+    // Without room on the right the number goes to the other side of the ball.
+    const x = ((seen.x + 1) / 2) * clientWidth;
+    const wide = this.label.offsetWidth + 26;
+    const left = x + wide > clientWidth - ROOM.side + 24 ? x - wide : x + 26;
+    this.label.style.transform = `translate(${left}px, ${((1 - seen.y) / 2) * clientHeight - 20}px)`;
     this.request();
     return distance;
   }

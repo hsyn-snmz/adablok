@@ -48,6 +48,9 @@ a {
   outline: 3px solid #4da6ff;
   outline-offset: 3px;
 }
+main {
+  overflow-x: clip;
+}
 .ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -148,6 +151,7 @@ a {
 }
 .s-words {
   position: relative;
+  z-index: 1;
 }
 /* Three blocks that hold together, in the colours of the three sections of the app. */
 .s-words h1 {
@@ -256,9 +260,10 @@ a {
 /* The 3D picture lies over the drawing and takes its place. */
 .s-stand {
   position: absolute;
-  inset: 0 -40px auto;
-  height: min(calc(100svh - 216px), 900px);
+  inset: -70px -220px auto;
+  height: calc(min(100svh - 216px, 900px) + 140px);
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.7s;
 }
 .s-bench > svg {
@@ -291,6 +296,8 @@ a {
   display: none;
 }
 .s-bench figcaption {
+  position: relative;
+  z-index: 1;
   max-width: 30em;
   margin: 14px auto 0;
   font-size: 0.95rem;
