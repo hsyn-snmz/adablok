@@ -109,10 +109,10 @@ export interface SceneEvents {
 /** The circuit in 3D. It knows nothing about React; the drawing is only renewed when something has changed. */
 export class CircuitScene {
   private readonly renderer: WebGLRenderer;
-  private readonly scene = new Scene();
-  private readonly camera = new PerspectiveCamera(30, 1, 40, 16000);
+  protected readonly scene = new Scene();
+  protected readonly camera = new PerspectiveCamera(30, 1, 40, 16000);
   readonly controls: OrbitControls;
-  private readonly sun = new DirectionalLight('#fff6e6', 2.3);
+  protected readonly sun = new DirectionalLight('#fff6e6', 2.3);
   /** Takes the place of the surroundings in the lightest picture. */
   private readonly sky = new HemisphereLight('#ffffff', '#c9ced8', 2.2);
   private readonly surroundings: Texture | null;
@@ -123,7 +123,7 @@ export class CircuitScene {
   private placed = new Map<string, PlacedPart>();
   private parts: PartInstance[] = [];
   private solids: Solid[] = [];
-  private wires: LaidWire[] = [];
+  protected wires: LaidWire[] = [];
   private halos = new Group();
   private frames = new Group();
   private readonly shown = new Map<string, string>();
@@ -141,7 +141,7 @@ export class CircuitScene {
   private samples: number[] = [];
   private probing = SAMPLE;
   /** 0 is the full picture; 1 has fewer points and 2 has no shadows. */
-  private lightness = 0;
+  protected lightness = 0;
   private blinkOn = true;
   private readonly blinkTimer: ReturnType<typeof setInterval>;
   private readonly watcher: ResizeObserver;
@@ -392,7 +392,7 @@ export class CircuitScene {
     }
     this.flyTo(target, target.clone().addScaledVector(away, far), fly);
   }
-  private flyTo(target: Vector3, position: Vector3, fly = true): void {
+  protected flyTo(target: Vector3, position: Vector3, fly = true): void {
     if (this.calm || !fly) {
       this.flight = null;
       this.controls.target.copy(target);

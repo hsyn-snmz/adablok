@@ -42,6 +42,7 @@
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
+    "site": "vite build --config site/vite.config.ts && node site/notices.mjs",
     "typecheck": "node node_modules/typescript-7/lib/tsc.js --noEmit -p tsconfig.json",
     "lint": "eslint . && prettier --check . && node scripts/check-locales.mjs",
     "format": "prettier --write .",

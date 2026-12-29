@@ -27,5 +27,5 @@
       "@examples/*": ["./examples/*"]
     }
   },
-  "include": ["src", "*.config.ts"]
+  "include": ["src", "site", "*.config.ts"]
 }

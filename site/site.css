@@ -1,0 +1,774 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font);
+  line-height: 1.55;
+  color: #fff;
+  background: #14182b;
+}
+button {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+input {
+  font: inherit;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+svg {
+  display: block;
+}
+svg text {
+  font-family: var(--font);
+}
+svg .code-text text {
+  font-family: var(--font-code);
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #4da6ff;
+  outline-offset: 3px;
+}
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* --- Top ----------------------------------------------------------------------------------------- */
+.s-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 64px;
+  padding: 0 clamp(16px, 4vw, 56px);
+  background: #14182b;
+}
+.s-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 1.3rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.s-top nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 30px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.s-top nav a {
+  text-decoration: none;
+}
+.s-top nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.s-top nav button {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 13%);
+}
+.s-top nav button:hover {
+  background: rgb(255 255 255 / 22%);
+}
+
+/* --- The circuit at the top ---------------------------------------------------------------------- */
+.s-hero {
+  --red: 0;
+  --yellow: 0;
+  --green: 0;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 70px);
+  max-width: 1440px;
+  min-height: calc(100svh - 64px);
+  margin: 0 auto;
+  padding: 12px clamp(16px, 4vw, 56px) 40px;
+}
+/* The room takes the colour of the lights that the program switches on. */
+.s-aura {
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  overflow: hidden;
+  pointer-events: none;
+}
+.s-aura i {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.12s;
+}
+.s-aura .green {
+  opacity: calc(var(--green) * (1 - var(--yellow)) * 0.6);
+  background: radial-gradient(60vw 70vh at 62% 40%, rgb(38 190 110 / 55%), transparent 72%);
+}
+.s-aura .yellow {
+  opacity: calc(var(--yellow) * (1 - var(--red)) * 0.7);
+  background: radial-gradient(62vw 74vh at 68% 42%, rgb(247 178 18 / 58%), transparent 72%);
+}
+.s-aura .red {
+  opacity: calc(var(--red) * 0.95);
+  background: radial-gradient(76vw 90vh at 72% 44%, rgb(236 32 44 / 74%), transparent 74%);
+}
+.s-words {
+  position: relative;
+}
+/* Three blocks that hold together, in the colours of the three sections of the app. */
+.s-words h1 {
+  margin: 0 0 30px;
+  font-size: clamp(2rem, 4.4vw, 4.1rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+}
+.s-words h1 span {
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.36em 0.62em 0.4em 0.5em;
+  border-radius: 0.1em 0.3em 0.3em 0.1em;
+  animation: s-snap 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.s-words h1 span::after {
+  content: '';
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0.62em;
+  z-index: 1;
+  width: 0.86em;
+  height: 0.17em;
+  border-radius: 0 0 0.14em 0.14em;
+  background: inherit;
+}
+.s-words h1 span:nth-child(1) {
+  z-index: 3;
+  border-top-left-radius: 0.3em;
+  background: #2c62d6;
+}
+.s-words h1 span:nth-child(2) {
+  z-index: 2;
+  background: #cf3a32;
+  animation-delay: 0.16s;
+}
+.s-words h1 span:nth-child(3) {
+  color: #1b2036;
+  background: #f5b91f;
+  border-bottom-left-radius: 0.3em;
+  animation-delay: 0.32s;
+}
+@keyframes s-snap {
+  from {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+.s-words > p {
+  max-width: 34em;
+  margin: 0;
+  font-size: 1.125rem;
+  color: #dfe5f6;
+}
+.s-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 14px;
+}
+.s-button {
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(var(--blue-light), var(--blue));
+  box-shadow:
+    0 0 0 1px var(--blue-edge),
+    inset 0 1px 0 rgb(255 255 255 / 55%);
+}
+.s-button:hover {
+  filter: brightness(1.07);
+}
+.s-button:active {
+  transform: translateY(1px);
+}
+.s-button.quiet {
+  background: rgb(255 255 255 / 13%);
+  box-shadow: none;
+}
+.s-words .s-small {
+  font-size: 0.95rem;
+  color: #b9c3de;
+}
+.s-phone,
+.s-finger {
+  display: none;
+}
+.s-bench {
+  position: relative;
+  margin: 0;
+}
+.s-bench svg {
+  width: 100%;
+  height: min(calc(100svh - 216px), 900px);
+  overflow: visible;
+}
+/* The 3D picture lies over the drawing and takes its place. */
+.s-stand {
+  position: absolute;
+  inset: 0 -40px auto;
+  height: min(calc(100svh - 216px), 900px);
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.s-bench > svg {
+  transition: opacity 0.7s;
+}
+.s-bench.three .s-stand {
+  opacity: 1;
+}
+.s-bench.three > svg {
+  opacity: 0;
+}
+.s-stand canvas {
+  position: absolute;
+  inset: 0;
+}
+.s-stand span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 4px 14px;
+  border: 2px solid;
+  border-radius: 999px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #0d1122;
+}
+.s-stand span:empty {
+  display: none;
+}
+.s-bench figcaption {
+  max-width: 30em;
+  margin: 14px auto 0;
+  font-size: 0.95rem;
+  text-align: center;
+  color: #c4cde4;
+}
+.s-bench b {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #fff;
+}
+.s-echo {
+  animation: s-echo 0.9s linear infinite;
+}
+@keyframes s-echo {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  30% {
+    opacity: 0.95;
+  }
+}
+
+/* --- Headings of the sections -------------------------------------------------------------------- */
+.s-head {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 56px);
+}
+.s-head h2 {
+  max-width: 18em;
+  margin: 0 0 14px;
+  font-size: clamp(1.8rem, 3.6vw, 3.1rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.s-head p {
+  max-width: 40em;
+  margin: 0;
+  font-size: 1.125rem;
+}
+.s-wait {
+  margin: 0;
+  padding: 60px 20px;
+  font-weight: 500;
+  text-align: center;
+}
+.s-wait.floating {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 30;
+  padding: 12px 24px;
+  border-radius: 999px;
+  color: #1b2036;
+  background: #fff;
+  transform: translateX(-50%);
+}
+
+/* --- The wall of parts --------------------------------------------------------------------------- */
+.s-parts {
+  padding: clamp(70px, 10vh, 130px) 0 60px;
+  overflow: clip;
+  background: #0d1020;
+}
+.s-parts .s-head p {
+  color: #c4cde4;
+}
+.s-parts .s-head {
+  position: relative;
+  z-index: 1;
+}
+.s-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.s-switches button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 20px 0 15px;
+  border-radius: 999px;
+  font-weight: 500;
+  background: rgb(255 255 255 / 10%);
+}
+.s-switches button:hover {
+  background: rgb(255 255 255 / 17%);
+}
+.s-switches i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #4a5170;
+}
+.s-switches [aria-pressed='true'] {
+  color: #2b2100;
+  background: #ffd75a;
+}
+.s-switches [aria-pressed='true'] i {
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 45%);
+}
+.s-wall {
+  --unit: clamp(0.3px, 0.031vw, 0.56px);
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 34px clamp(14px, 2.3vw, 42px);
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 56px clamp(12px, 3vw, 48px) 40px;
+}
+.s-lamp {
+  position: absolute;
+  top: -420px;
+  left: -420px;
+  width: 840px;
+  height: 840px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 224 140 / 26%), rgb(255 214 110 / 9%) 48%, transparent);
+  pointer-events: none;
+}
+.s-part {
+  --light: 0;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 44px;
+  border-radius: 14px;
+}
+.s-part svg {
+  overflow: visible;
+  opacity: calc(0.3 + var(--light) * 0.7);
+  transform: scale(calc(1 + var(--light) * 0.07));
+  transform-origin: 50% 100%;
+}
+.s-part span {
+  max-width: 11em;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  text-align: center;
+  opacity: calc(0.62 + var(--light) * 0.38);
+}
+.s-part:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* --- The window of a part ------------------------------------------------------------------------ */
+.s-dialog {
+  width: min(980px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: var(--round-sheet);
+  color: var(--ink);
+  background: #fff;
+}
+.s-dialog::backdrop {
+  background: rgb(8 10 22 / 78%);
+}
+.s-dialog[open] {
+  animation: s-open 0.22s ease-out;
+}
+@keyframes s-open {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+.s-sheet {
+  padding: 20px clamp(16px, 3vw, 30px) 28px;
+}
+.s-sheet header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.s-sheet h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 650;
+}
+.s-round {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #eaeef6;
+}
+.s-round:hover {
+  background: #dce3f0;
+}
+.s-show {
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: var(--round-card);
+  background: #e4f0ff;
+}
+.s-show svg {
+  width: 100%;
+  height: min(46vh, 440px);
+}
+.s-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  min-height: 62px;
+  padding: 10px 0;
+}
+.s-caption p {
+  flex: 1 1 20em;
+  margin: 0;
+  font-weight: 600;
+}
+.s-caption span {
+  display: flex;
+  align-items: center;
+}
+.s-dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 44px;
+}
+.s-dot::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #b9c3d6;
+}
+.s-dot[aria-pressed='true']::before {
+  background: var(--blue);
+}
+.s-chip {
+  height: 40px;
+  margin-left: 8px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: #eaeef6;
+}
+.s-intro {
+  max-width: 62ch;
+  margin: 4px 0 0;
+  font-size: 1.06rem;
+}
+.s-blocks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+.s-blocks span {
+  padding: 5px 14px;
+  border-radius: 6px 12px 12px 6px;
+  font-weight: 500;
+  color: #14264f;
+  background: #c4dcff;
+}
+
+/* --- The laboratory ------------------------------------------------------------------------------ */
+.s-lab {
+  padding: clamp(70px, 10vh, 120px) 0;
+  color: var(--ink);
+  background: #f5b91f;
+}
+.s-lab-place,
+.s-tongues-place {
+  max-width: 1440px;
+  min-height: 860px;
+  margin: 30px auto 0;
+  padding: 0 clamp(10px, 4vw, 56px);
+}
+.s-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.s-tabs button {
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: rgb(255 255 255 / 48%);
+}
+.s-tabs button:hover {
+  background: rgb(255 255 255 / 75%);
+}
+.s-tabs [aria-pressed='true'],
+.s-tabs [aria-pressed='true']:hover {
+  color: #fff;
+  background: #1b2036;
+}
+.s-app .s-tip {
+  margin: 14px 4px 16px;
+  font-size: 1.06rem;
+  font-weight: 500;
+}
+.s-cpp {
+  margin-top: 12px;
+  padding: 16px 0 10px;
+  border-radius: var(--round-card);
+  color: #fff;
+  background: #1b2036;
+}
+.s-cpp h3 {
+  padding: 0 22px 8px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.s-cpp pre {
+  position: relative;
+  height: 212px;
+  margin: 0;
+  overflow: auto;
+  font: 400 0.9rem/1.65rem var(--font-code);
+  font-variant-ligatures: none;
+}
+.s-cpp code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding: 0 22px;
+  font: inherit;
+}
+.s-cpp code.lit {
+  color: #1b2036;
+  background: #ffd75a;
+}
+.s-cpp code.lit span {
+  color: inherit;
+}
+
+/* --- Languages ----------------------------------------------------------------------------------- */
+.s-tongues {
+  padding: clamp(70px, 10vh, 120px) 0;
+  color: var(--ink);
+  background: #cbe4ff;
+}
+.s-tongues-place {
+  min-height: 620px;
+}
+.s-paper {
+  margin-top: 18px;
+  padding: clamp(8px, 2vw, 22px);
+  border-radius: var(--round-sheet);
+  background: #fff;
+}
+.s-paper .s-program {
+  position: relative;
+  min-height: 320px;
+}
+.s-paper .blocklyMainBackground {
+  fill: none;
+  clip-path: none;
+}
+
+/* --- Download ------------------------------------------------------------------------------------ */
+.s-download {
+  padding: clamp(70px, 11vh, 130px) 0 70px;
+  background: #0b57c9;
+}
+.s-download .s-button {
+  margin-top: 28px;
+  color: #0a4fb4;
+  background: #fff;
+  box-shadow: none;
+}
+.s-download ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 26px 44px;
+  max-width: 1440px;
+  margin: 52px auto 0;
+  padding: 0 clamp(16px, 4vw, 56px);
+  counter-reset: step;
+}
+.s-download li {
+  counter-increment: step;
+}
+.s-download li h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.s-download li h3::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #2b2100;
+  background: #ffd75a;
+}
+.s-download li p {
+  margin: 0;
+}
+.s-state {
+  max-width: 1440px;
+  margin: 46px auto 0;
+  padding: 0 clamp(16px, 4vw, 56px);
+}
+.s-foot {
+  padding: 34px clamp(16px, 4vw, 56px) 44px;
+  color: #dfe5f6;
+}
+.s-foot p {
+  margin: 0 0 6px;
+}
+
+/* --- Small windows ------------------------------------------------------------------------------- */
+@media (width <= 940px) {
+  .s-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 24px;
+  }
+  .s-bench svg {
+    height: auto;
+    max-height: 100svh;
+  }
+}
+@media (width <= 620px) {
+  .s-wide,
+  .s-top nav a[href='#parts'] {
+    display: none;
+  }
+  .s-brand {
+    gap: 8px;
+    font-size: 1.1rem;
+  }
+  .s-top nav button {
+    padding: 0 12px;
+  }
+  .s-words h1 {
+    font-size: clamp(1.9rem, 10vw, 3rem);
+  }
+}
+@media (hover: none) {
+  .s-phone,
+  .s-finger {
+    display: inline;
+  }
+  .s-mouse {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

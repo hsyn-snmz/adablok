@@ -1,0 +1,56 @@
+/* The simulation of the app inside the page: it brings its own look and only gets its size here. */
+.s-app .simulation-section {
+  height: min(720px, 86vh);
+  padding: 0;
+  text-align: left;
+}
+.s-app .simulation-section,
+.s-app .s-cpp {
+  user-select: none;
+}
+.s-app h2,
+.s-app h3,
+.s-app p,
+.s-app ul {
+  margin: 0;
+}
+.s-app .simulation-program,
+.s-app .simulation-stage {
+  box-shadow: none;
+}
+@media (width <= 940px) {
+  .s-app .simulation-section {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .s-app .simulation-stage {
+    flex: none;
+    height: min(600px, 78vh);
+  }
+  .s-app .simulation-side {
+    flex: none;
+    height: 420px;
+  }
+  .s-app .simulation-side:has(.serial-panel) {
+    height: 640px;
+  }
+}
+@media (width <= 620px) {
+  .s-app .simulation-buttons {
+    gap: 6px;
+    width: max-content;
+    max-width: calc(100% - 12px);
+  }
+  .s-app .simulation-buttons .button {
+    width: 46px;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0;
+    gap: 0;
+  }
+  .s-app .simulation-buttons .divider {
+    display: none;
+  }
+}
