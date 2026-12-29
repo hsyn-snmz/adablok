@@ -1,8 +1,20 @@
 <p align="center"><img src="src/renderer/assets/logo.svg" width="96" alt=""></p>
 <h1 align="center">Adablok</h1>
-<p align="center">Build a circuit, code it with blocks, watch it run, then upload it to a real Arduino.<br>For everyone who starts with Arduino.</p>
+<p align="center"><b>Circuit, code, simulation and upload in one app.</b><br>For everyone who starts with Arduino.</p>
 <p align="center"><a href="https://hsyn-snmz.github.io/adablok/?lang=en"><b>Try it on the website</b></a></p>
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
+
+## All in one app
+
+No drawing in one program, coding in the next and testing in a third. All four happen in the same window, with the same project:
+
+| 1. Draw the circuit here | 2. Write the code here |
+| --- | --- |
+| ![Circuit of a parking sensor](pictures/steps/en/circuit.webp) | ![Blocks and the C++ code of the same project](pictures/steps/en/code.webp) |
+| Plug in the parts and pull the wires. The app warns about mistakes. | Snap the blocks together. They know the parts of your circuit, and the C++ stands beside them. |
+| **3. Simulate it here** | **4. Upload it from here** |
+| ![The same project in the simulation](pictures/steps/en/simulation.webp) | ![The same project on its way to the board](pictures/steps/en/upload.webp) |
+| The circuit you drew runs the code you wrote. Move the sensor and follow the glowing block. | Plug in the USB cable and press one button. The same program runs on the real Arduino. |
 
 ![A running light in the simulation: the block that runs is framed](pictures/running-light.gif)
 
@@ -56,10 +68,7 @@ Found a mistake, or want to add your language? All texts are in [`src/locales`](
 
 | | |
 | --- | --- |
-| ![Home page](pictures/home.webp) | ![Circuit of a parking sensor](pictures/circuit.webp) |
-| ![Blocks and the C++ code](pictures/code.webp) | ![Simulation of a pedestrian crossing](pictures/simulation.webp) |
-
-![The same crossing in 3D](pictures/three.webp)
+| ![Home page](pictures/home.webp) | ![A pedestrian crossing in 3D](pictures/three.webp) |
 
 ## Parts and blocks
 

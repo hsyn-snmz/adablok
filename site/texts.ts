@@ -3,8 +3,8 @@ import type { SiteLanguage } from './programs';
 const en = {
   nav: { parts: 'Parts', blocks: 'Blocks', lab: 'Try it', download: 'Download', other: 'Türkçe' },
   hero: {
-    title: ['Build the circuit.', 'Snap the blocks.', 'Watch it live.'],
-    text: 'Adablok is a free app for everyone who starts with Arduino. It works without internet, and the same program runs on a real board.',
+    title: ['Build the circuit.', 'Snap the blocks.', 'Watch it live.', 'Upload it.'],
+    text: 'Circuit, code, simulation and upload in one app. Adablok is free, works without internet and is made for everyone who starts with Arduino.',
     download: 'Download for Windows',
     size: 'Free and open source, 189 MB',
     source: 'Source code',
@@ -13,6 +13,28 @@ const en = {
     touch: 'Tap in front of the sensor, near or far',
     live: 'A compiled Arduino program runs here, on a simulated Uno.',
     unit: 'cm',
+  },
+  flow: {
+    title: 'Circuit, code, simulation, upload. All in one app.',
+    text: 'No drawing in one program, coding in the next and testing in a third. All four happen in the same window, with the same project. These are pictures of the app.',
+    steps: {
+      circuit: [
+        'Draw the circuit here',
+        'Plug in the parts and pull the wires. The app warns you about mistakes such as a short circuit.',
+      ],
+      code: [
+        'Write the code here',
+        'Snap the blocks together. They know the parts of your circuit, and the C++ appears beside them.',
+      ],
+      simulation: [
+        'Simulate it here',
+        'The circuit you drew runs the code you wrote. Move the sensor and follow the glowing block.',
+      ],
+      upload: [
+        'Upload it from here',
+        'Plug in the USB cable and press one button. The same program runs on the real Arduino.',
+      ],
+    },
   },
   parts: {
     title: '42 parts are asleep here. Wake them up.',
@@ -90,8 +112,8 @@ export type Texts = typeof en;
 const tr: Texts = {
   nav: { parts: 'Parçalar', blocks: 'Bloklar', lab: 'Dene', download: 'İndir', other: 'English' },
   hero: {
-    title: ['Devreni kur.', 'Blokları tak.', 'Canlı izle.'],
-    text: 'Adablok, Arduino’ya yeni başlayan herkes için ücretsiz bir uygulama. İnternetsiz çalışır, aynı program gerçek kartta da koşar.',
+    title: ['Devreni kur.', 'Blokları tak.', 'Canlı izle.', 'Karta yükle.'],
+    text: 'Devre, kod, simülasyon ve karta yükleme tek uygulamada. Adablok ücretsizdir, internetsiz çalışır, Arduino’ya yeni başlayan herkes içindir.',
     download: 'Windows için indir',
     size: 'Ücretsiz ve açık kaynak, 189 MB',
     source: 'Kaynak kodu',
@@ -100,6 +122,25 @@ const tr: Texts = {
     touch: 'Sensörün önüne dokun, yakına ya da uzağa',
     live: 'Burada derlenmiş bir Arduino programı, simülasyondaki bir Uno’da çalışıyor.',
     unit: 'cm',
+  },
+  flow: {
+    title: 'Devre, kod, simülasyon, yükleme. Hepsi tek uygulamada.',
+    text: 'Devreyi bir programda çizip kodu başkasında yazmak, sonra üçüncüsünde denemek yok. Dördü de aynı pencerede, aynı projede. Bu resimler uygulamanın kendisi.',
+    steps: {
+      circuit: [
+        'Devreni burada çiz',
+        'Parçaları tak, kabloları çek. Kısa devre gibi yanlışlarda uygulama seni uyarır.',
+      ],
+      code: [
+        'Kodunu burada yaz',
+        'Blokları birbirine tak. Bloklar devrendeki parçaları tanır, C++ kodu da yanında görünür.',
+      ],
+      simulation: [
+        'Simülasyonu burada yap',
+        'Çizdiğin devre, yazdığın kodla çalışır. Sensörü oynat, parlayan bloğu izle.',
+      ],
+      upload: ['Karta buradan yükle', 'USB kablosunu tak, tek düğmeye bas. Aynı program gerçek Arduino’da çalışır.'],
+    },
   },
   parts: {
     title: 'Burada 42 parça uyuyor. Uyandır.',

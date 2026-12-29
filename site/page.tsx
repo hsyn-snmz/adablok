@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'rea
 import { useTranslation } from 'react-i18next';
 import { PartDefs } from '@parts/common/defs';
 import { BLOCKS_PAGE, DOWNLOAD, Foot, Top } from './frame';
+import { Flow } from './flow';
 import { Hero } from './hero';
 import type { SiteLanguage } from './programs';
 import { TEXTS } from './texts';
@@ -39,6 +40,7 @@ export function Page() {
       <Top home="" />
       <main id="top">
         <Hero text={text.hero} />
+        <Flow text={text.flow} language={language} />
         <Wall text={text.parts} />
         <section id="lab" className="s-lab">
           <div className="s-head">

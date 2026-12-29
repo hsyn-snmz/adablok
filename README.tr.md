@@ -1,8 +1,20 @@
 <p align="center"><img src="src/renderer/assets/logo.svg" width="96" alt=""></p>
 <h1 align="center">Adablok</h1>
-<p align="center">Devreni kur, bloklarla kodla, çalışmasını izle, sonra gerçek Arduino’ya yükle.<br>Arduino’ya yeni başlayan herkes için.</p>
+<p align="center"><b>Devre, kod, simülasyon ve karta yükleme tek uygulamada.</b><br>Arduino’ya yeni başlayan herkes için.</p>
 <p align="center"><a href="https://hsyn-snmz.github.io/adablok/tr/"><b>Sitede dene</b></a></p>
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
+
+## Hepsi tek uygulamada
+
+Devreyi bir programda çizip kodu başkasında yazmak, sonra üçüncüsünde denemek yok. Dördü de aynı pencerede, aynı projede:
+
+| 1. Devreni burada çiz | 2. Kodunu burada yaz |
+| --- | --- |
+| ![Park sensörünün devresi](pictures/steps/tr/circuit.webp) | ![Aynı projenin blokları ve C++ kodu](pictures/steps/tr/code.webp) |
+| Parçaları tak, kabloları çek. Yanlışlarda uygulama seni uyarır. | Blokları birbirine tak. Bloklar devrendeki parçaları tanır, C++ kodu da yanında görünür. |
+| **3. Simülasyonu burada yap** | **4. Karta buradan yükle** |
+| ![Aynı proje simülasyonda](pictures/steps/tr/simulation.webp) | ![Aynı proje karta yükleniyor](pictures/steps/tr/upload.webp) |
+| Çizdiğin devre, yazdığın kodla çalışır. Sensörü oynat, parlayan bloğu izle. | USB kablosunu tak, tek düğmeye bas. Aynı program gerçek Arduino’da çalışır. |
 
 ![Simülasyonda gezen ışık: çalışan bloğun çevresi çizilir](pictures/running-light.gif)
 
@@ -56,10 +68,7 @@ Yanlış mı buldun, kendi dilini mi eklemek istiyorsun? Bütün yazılar [`src/
 
 | | |
 | --- | --- |
-| ![Ana sayfa](pictures/home.webp) | ![Park sensörünün devresi](pictures/circuit.webp) |
-| ![Bloklar ve C++ kodu](pictures/code.webp) | ![Yaya geçidi simülasyonu](pictures/simulation.webp) |
-
-![Aynı yaya geçidi 3D’de](pictures/three.webp)
+| ![Ana sayfa](pictures/home.webp) | ![Yaya geçidi 3D’de](pictures/three.webp) |
 
 ## Parçalar ve bloklar
 
