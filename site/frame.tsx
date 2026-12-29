@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { DEVELOPER } from '@shared/app-identity';
 import logo from '@renderer/assets/logo.svg';
-import { changeLanguage } from './language';
+import { addressIn, keepLanguage } from './language';
 import type { SiteLanguage } from './programs';
 import { TEXTS } from './texts';
 
@@ -34,9 +34,19 @@ export function Top({ home }: { home: '' | './' }) {
         <a className="s-wide" href={REPOSITORY}>
           GitHub
         </a>
-        <button type="button" lang={other} onClick={() => void changeLanguage(other)}>
+        <a
+          className="s-language"
+          lang={other}
+          hrefLang={other}
+          href={addressIn(other)}
+          onClick={(event) => {
+            keepLanguage(other);
+            // The reader stays at the same block.
+            event.currentTarget.href = addressIn(other) + location.hash;
+          }}
+        >
           {text.other}
-        </button>
+        </a>
       </nav>
     </header>
   );
@@ -52,7 +62,8 @@ export function Foot() {
         <a href={`mailto:${DEVELOPER.mail}`}>{DEVELOPER.mail}</a>
       </p>
       <p>
-        {foot.by} {DEVELOPER.name}. {foot.licence} <a href="./licences.txt">{foot.licences}</a>
+        {foot.by} {DEVELOPER.name}. {foot.licence}{' '}
+        <a href={i18n.language === 'tr' ? '../licences.txt' : './licences.txt'}>{foot.licences}</a>
       </p>
     </footer>
   );

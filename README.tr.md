@@ -1,7 +1,7 @@
 <p align="center"><img src="src/renderer/assets/logo.svg" width="96" alt=""></p>
 <h1 align="center">Adablok</h1>
 <p align="center">Devreni kur, bloklarla kodla, çalışmasını izle, sonra gerçek Arduino’ya yükle.<br>Arduino’ya yeni başlayan herkes için.</p>
-<p align="center"><a href="https://hsyn-snmz.github.io/adablok/?lang=tr"><b>Sitede dene</b></a></p>
+<p align="center"><a href="https://hsyn-snmz.github.io/adablok/tr/"><b>Sitede dene</b></a></p>
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
 ![Simülasyonda gezen ışık: çalışan bloğun çevresi çizilir](pictures/running-light.gif)

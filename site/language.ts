@@ -20,16 +20,37 @@ export const pickLanguage = (system: string): SiteLanguage => {
   const code = system.toLowerCase().split('-')[0];
   return known(code) ? code : 'en';
 };
-export function firstLanguage(): SiteLanguage {
+/** The same page in the other language: the English pages are at the top, the Turkish ones in `tr/`. */
+export function addressIn(code: SiteLanguage): string {
+  const name = location.pathname.split('/').pop()!;
+  const here = document.documentElement.lang;
+  return (code === here ? './' : code === 'tr' ? './tr/' : '../') + name;
+}
+/** The language of this address. Who asks for another one, or first comes with a Turkish browser, is sent on. */
+export async function firstLanguage(): Promise<SiteLanguage> {
+  const here: SiteLanguage = document.documentElement.lang === 'tr' ? 'tr' : 'en';
   const asked = new URLSearchParams(location.search).get('lang');
-  if (known(asked)) return asked;
-  try {
-    const kept = localStorage.getItem(KEY);
-    if (known(kept)) return kept;
-  } catch {
-    // Some browsers refuse to keep anything.
+  let wanted: SiteLanguage = here;
+  if (known(asked)) wanted = asked;
+  else if (here === 'en' && !document.referrer.startsWith(new URL('./', location.href).href)) {
+    wanted = pickLanguage(navigator.language);
+    try {
+      const kept = localStorage.getItem(KEY);
+      if (known(kept)) wanted = kept;
+    } catch {
+      // Some browsers refuse to keep anything.
+    }
   }
-  return pickLanguage(navigator.language);
+  if (wanted === here) return here;
+  location.replace(addressIn(wanted) + location.hash);
+  return new Promise(() => undefined);
+}
+export function keepLanguage(code: SiteLanguage): void {
+  try {
+    localStorage.setItem(KEY, code);
+  } catch {
+    // It is only a comfort.
+  }
 }
 
 export async function loadLanguage(code: string): Promise<void> {
@@ -47,10 +68,4 @@ export async function loadLanguage(code: string): Promise<void> {
 export async function changeLanguage(code: string): Promise<void> {
   await loadLanguage(code);
   if (i18next.language !== code) await i18next.changeLanguage(code);
-  document.documentElement.lang = code;
-  try {
-    localStorage.setItem(KEY, code);
-  } catch {
-    // It is only a comfort.
-  }
 }

@@ -126,7 +126,6 @@ function BlocksPage() {
     window.addEventListener('hashchange', change);
     return () => window.removeEventListener('hashchange', change);
   }, []);
-  useEffect(() => void (document.title = `${text.title} – Adablok`), [text]);
   useEffect(() => {
     if (searching || !location.hash) return;
     const target = place.block && document.getElementById(`${place.group}/${place.block}`);
@@ -202,6 +201,6 @@ function BlocksPage() {
   );
 }
 
-await changeLanguage(firstLanguage());
+await changeLanguage(await firstLanguage());
 setUpBlocks();
 createRoot(document.getElementById('root')!).render(<BlocksPage />);

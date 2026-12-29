@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { heads } from './head.ts';
 
 const root = resolve(import.meta.dirname);
 const src = (folder: string) => resolve(root, '../src', folder);
@@ -22,6 +23,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    heads(),
     {
       // The app loads all languages at once; a page should only load the one that is read.
       name: 'site-languages',
@@ -36,6 +38,13 @@ export default defineConfig({
     emptyOutDir: true,
     target: 'es2023',
     chunkSizeWarningLimit: 3000,
-    rollupOptions: { input: [resolve(root, 'index.html'), resolve(root, 'blocks.html')] },
+    rollupOptions: {
+      input: [
+        resolve(root, 'index.html'),
+        resolve(root, 'blocks.html'),
+        resolve(root, 'tr/index.html'),
+        resolve(root, 'tr/blocks.html'),
+      ],
+    },
   },
 });
