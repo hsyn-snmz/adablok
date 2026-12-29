@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="ground" x2="0" y2="1">
+      <stop stop-color="#4da6ff" />
+      <stop offset="1" stop-color="#0b5fdb" />
+    </linearGradient>
+    <linearGradient id="upper" x2="0" y2="1">
+      <stop stop-color="#ff8471" />
+      <stop offset="1" stop-color="#e23f35" />
+    </linearGradient>
+    <linearGradient id="lower" x2="0" y2="1">
+      <stop stop-color="#fff" />
+      <stop offset="1" stop-color="#dcebff" />
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0.45" stop-color="#ffd75a" />
+      <stop offset="1" stop-color="#ffd75a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#ground)" />
+  <!-- Two blocks snap together to an A; the light of an LED is its opening. -->
+  <g transform="translate(256 254) scale(1.14) translate(-256 -254)" stroke-linejoin="round" stroke-width="24">
+    <path d="M151 278H206L219 304H293L306 278H361L408 402H331L309 346H203L181 402H104Z" fill="url(#lower)" stroke="url(#lower)" />
+    <path d="M212 102H300L351 242H294L281 268H231L218 242H161Z" fill="url(#upper)" stroke="url(#upper)" />
+    <circle cx="256" cy="177" r="56" fill="url(#glow)" />
+    <circle cx="256" cy="177" r="28" fill="#fff6d0" />
+  </g>
+</svg>

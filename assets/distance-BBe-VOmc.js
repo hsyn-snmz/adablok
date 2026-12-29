@@ -1,0 +1,1 @@
+var e=e=>e<=10?`#ff6b5c`:e<=20?`#ffd24a`:e<=30?`#5fe39a`:`#8fb6ff`;export{e as t};
