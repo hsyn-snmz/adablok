@@ -1,6 +1,6 @@
 <p align="center"><img src="src/renderer/assets/logo.svg" width="96" alt=""></p>
 <h1 align="center">Adablok</h1>
-<p align="center">Devreni kur, bloklarla kodla, çalışmasını izle, sonra gerçek Arduino’ya yükle.<br>Yaklaşık 8-14 yaş arası çocuklar ve Arduino’ya yeni başlayan herkes için.</p>
+<p align="center">Devreni kur, bloklarla kodla, çalışmasını izle, sonra gerçek Arduino’ya yükle.<br>Arduino’ya yeni başlayan herkes için.</p>
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
 ![Simülasyonda gezen ışık: çalışan bloğun çevresi çizilir](pictures/running-light.gif)

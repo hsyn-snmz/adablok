@@ -1,6 +1,6 @@
 <p align="center"><img src="src/renderer/assets/logo.svg" width="96" alt=""></p>
 <h1 align="center">Adablok</h1>
-<p align="center">Build a circuit, code it with blocks, watch it run, then upload it to a real Arduino.<br>For children from about 8 to 14, and for everyone who starts with Arduino.</p>
+<p align="center">Build a circuit, code it with blocks, watch it run, then upload it to a real Arduino.<br>For everyone who starts with Arduino.</p>
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
 ![A running light in the simulation: the block that runs is framed](pictures/running-light.gif)
