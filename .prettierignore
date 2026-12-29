@@ -1,0 +1,9 @@
+out
+dist
+release
+tools
+docs
+/*.md
+LICENSE
+package-lock.json
+scripts/arduino-package-index.json

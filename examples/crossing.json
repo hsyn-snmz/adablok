@@ -1,0 +1,963 @@
+{
+  "parts": [
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 7,
+      "y": 479,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "r_carRed",
+      "type": "resistor",
+      "x": 35,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "carRed",
+      "type": "led",
+      "x": 35,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "r_carYellow",
+      "type": "resistor",
+      "x": 95,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "carYellow",
+      "type": "led",
+      "x": 95,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "yellow"
+      }
+    },
+    {
+      "id": "r_carGreen",
+      "type": "resistor",
+      "x": 155,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "carGreen",
+      "type": "led",
+      "x": 155,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "r_walkRed",
+      "type": "resistor",
+      "x": 295,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "walkRed",
+      "type": "led",
+      "x": 295,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "red"
+      }
+    },
+    {
+      "id": "r_walkGreen",
+      "type": "resistor",
+      "x": 355,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "walkGreen",
+      "type": "led",
+      "x": 355,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "green"
+      }
+    },
+    {
+      "id": "button1",
+      "type": "button",
+      "x": 515,
+      "y": 172,
+      "rotation": 0,
+      "props": {
+        "pressed": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "from": {
+        "part": "uno1",
+        "pin": "GND1"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-9"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w1",
+      "from": {
+        "part": "uno1",
+        "pin": "13"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f3"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w2",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a1"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-1"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w3",
+      "from": {
+        "part": "uno1",
+        "pin": "12"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f6"
+      },
+      "color": "#8A6500"
+    },
+    {
+      "id": "w4",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a4"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-4"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w5",
+      "from": {
+        "part": "uno1",
+        "pin": "11"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f9"
+      },
+      "color": "#0B7A6B"
+    },
+    {
+      "id": "w6",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a7"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-6"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w7",
+      "from": {
+        "part": "uno1",
+        "pin": "10"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f16"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w8",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a14"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-12"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w9",
+      "from": {
+        "part": "uno1",
+        "pin": "9"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f19"
+      },
+      "color": "#0B7A6B"
+    },
+    {
+      "id": "w10",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a17"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-15"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w11",
+      "from": {
+        "part": "uno1",
+        "pin": "8"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "a25"
+      },
+      "color": "#1F62B5"
+    },
+    {
+      "id": "w12",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a27"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-23"
+      },
+      "color": "#343A46"
+    }
+  ],
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "globals",
+          "fields": {},
+          "inputs": {},
+          "id": "globals"
+        },
+        {
+          "type": "setup",
+          "fields": {},
+          "inputs": {},
+          "id": "setup"
+        },
+        {
+          "type": "loop",
+          "fields": {},
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "digital_write",
+                "fields": {},
+                "inputs": {
+                  "PIN": {
+                    "shadow": {
+                      "type": "pin",
+                      "fields": {
+                        "PIN": "11"
+                      },
+                      "extraState": {
+                        "use": "output"
+                      },
+                      "id": "block2",
+                      "inputs": {}
+                    }
+                  },
+                  "VALUE": {
+                    "shadow": {
+                      "type": "level",
+                      "fields": {
+                        "LEVEL": "HIGH"
+                      },
+                      "id": "block3",
+                      "inputs": {}
+                    }
+                  }
+                },
+                "id": "block1",
+                "next": {
+                  "block": {
+                    "type": "digital_write",
+                    "fields": {},
+                    "inputs": {
+                      "PIN": {
+                        "shadow": {
+                          "type": "pin",
+                          "fields": {
+                            "PIN": "10"
+                          },
+                          "extraState": {
+                            "use": "output"
+                          },
+                          "id": "block5",
+                          "inputs": {}
+                        }
+                      },
+                      "VALUE": {
+                        "shadow": {
+                          "type": "level",
+                          "fields": {
+                            "LEVEL": "HIGH"
+                          },
+                          "id": "block6",
+                          "inputs": {}
+                        }
+                      }
+                    },
+                    "id": "block4",
+                    "next": {
+                      "block": {
+                        "type": "if",
+                        "fields": {},
+                        "inputs": {
+                          "IF0": {
+                            "block": {
+                              "type": "is_pressed",
+                              "fields": {},
+                              "inputs": {
+                                "PIN": {
+                                  "shadow": {
+                                    "type": "pin",
+                                    "fields": {
+                                      "PIN": "8"
+                                    },
+                                    "extraState": {
+                                      "use": "input"
+                                    },
+                                    "id": "block9",
+                                    "inputs": {}
+                                  }
+                                }
+                              },
+                              "id": "block8"
+                            }
+                          },
+                          "DO0": {
+                            "block": {
+                              "type": "delay",
+                              "fields": {
+                                "UNIT": "s"
+                              },
+                              "inputs": {
+                                "TIME": {
+                                  "shadow": {
+                                    "type": "number",
+                                    "fields": {
+                                      "NUM": 1
+                                    },
+                                    "id": "block11",
+                                    "inputs": {}
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "digital_write",
+                                  "fields": {},
+                                  "inputs": {
+                                    "PIN": {
+                                      "shadow": {
+                                        "type": "pin",
+                                        "fields": {
+                                          "PIN": "11"
+                                        },
+                                        "extraState": {
+                                          "use": "output"
+                                        },
+                                        "id": "block13",
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "VALUE": {
+                                      "shadow": {
+                                        "type": "level",
+                                        "fields": {
+                                          "LEVEL": "LOW"
+                                        },
+                                        "id": "block14",
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "digital_write",
+                                      "fields": {},
+                                      "inputs": {
+                                        "PIN": {
+                                          "shadow": {
+                                            "type": "pin",
+                                            "fields": {
+                                              "PIN": "12"
+                                            },
+                                            "extraState": {
+                                              "use": "output"
+                                            },
+                                            "id": "block16",
+                                            "inputs": {}
+                                          }
+                                        },
+                                        "VALUE": {
+                                          "shadow": {
+                                            "type": "level",
+                                            "fields": {
+                                              "LEVEL": "HIGH"
+                                            },
+                                            "id": "block17",
+                                            "inputs": {}
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "delay",
+                                          "fields": {
+                                            "UNIT": "s"
+                                          },
+                                          "inputs": {
+                                            "TIME": {
+                                              "shadow": {
+                                                "type": "number",
+                                                "fields": {
+                                                  "NUM": 2
+                                                },
+                                                "id": "block19",
+                                                "inputs": {}
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "digital_write",
+                                              "fields": {},
+                                              "inputs": {
+                                                "PIN": {
+                                                  "shadow": {
+                                                    "type": "pin",
+                                                    "fields": {
+                                                      "PIN": "12"
+                                                    },
+                                                    "extraState": {
+                                                      "use": "output"
+                                                    },
+                                                    "id": "block21",
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "VALUE": {
+                                                  "shadow": {
+                                                    "type": "level",
+                                                    "fields": {
+                                                      "LEVEL": "LOW"
+                                                    },
+                                                    "id": "block22",
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "digital_write",
+                                                  "fields": {},
+                                                  "inputs": {
+                                                    "PIN": {
+                                                      "shadow": {
+                                                        "type": "pin",
+                                                        "fields": {
+                                                          "PIN": "13"
+                                                        },
+                                                        "extraState": {
+                                                          "use": "output"
+                                                        },
+                                                        "id": "block24",
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "VALUE": {
+                                                      "shadow": {
+                                                        "type": "level",
+                                                        "fields": {
+                                                          "LEVEL": "HIGH"
+                                                        },
+                                                        "id": "block25",
+                                                        "inputs": {}
+                                                      }
+                                                    }
+                                                  },
+                                                  "next": {
+                                                    "block": {
+                                                      "type": "delay",
+                                                      "fields": {
+                                                        "UNIT": "s"
+                                                      },
+                                                      "inputs": {
+                                                        "TIME": {
+                                                          "shadow": {
+                                                            "type": "number",
+                                                            "fields": {
+                                                              "NUM": 1
+                                                            },
+                                                            "id": "block27",
+                                                            "inputs": {}
+                                                          }
+                                                        }
+                                                      },
+                                                      "next": {
+                                                        "block": {
+                                                          "type": "digital_write",
+                                                          "fields": {},
+                                                          "inputs": {
+                                                            "PIN": {
+                                                              "shadow": {
+                                                                "type": "pin",
+                                                                "fields": {
+                                                                  "PIN": "10"
+                                                                },
+                                                                "extraState": {
+                                                                  "use": "output"
+                                                                },
+                                                                "id": "block29",
+                                                                "inputs": {}
+                                                              }
+                                                            },
+                                                            "VALUE": {
+                                                              "shadow": {
+                                                                "type": "level",
+                                                                "fields": {
+                                                                  "LEVEL": "LOW"
+                                                                },
+                                                                "id": "block30",
+                                                                "inputs": {}
+                                                              }
+                                                            }
+                                                          },
+                                                          "next": {
+                                                            "block": {
+                                                              "type": "digital_write",
+                                                              "fields": {},
+                                                              "inputs": {
+                                                                "PIN": {
+                                                                  "shadow": {
+                                                                    "type": "pin",
+                                                                    "fields": {
+                                                                      "PIN": "9"
+                                                                    },
+                                                                    "extraState": {
+                                                                      "use": "output"
+                                                                    },
+                                                                    "id": "block32",
+                                                                    "inputs": {}
+                                                                  }
+                                                                },
+                                                                "VALUE": {
+                                                                  "shadow": {
+                                                                    "type": "level",
+                                                                    "fields": {
+                                                                      "LEVEL": "HIGH"
+                                                                    },
+                                                                    "id": "block33",
+                                                                    "inputs": {}
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "delay",
+                                                                  "fields": {
+                                                                    "UNIT": "s"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "TIME": {
+                                                                      "shadow": {
+                                                                        "type": "number",
+                                                                        "fields": {
+                                                                          "NUM": 5
+                                                                        },
+                                                                        "id": "block35",
+                                                                        "inputs": {}
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "repeat",
+                                                                      "fields": {},
+                                                                      "inputs": {
+                                                                        "TIMES": {
+                                                                          "shadow": {
+                                                                            "type": "number",
+                                                                            "fields": {
+                                                                              "NUM": 4
+                                                                            },
+                                                                            "id": "block37",
+                                                                            "inputs": {}
+                                                                          }
+                                                                        },
+                                                                        "DO": {
+                                                                          "block": {
+                                                                            "type": "digital_write",
+                                                                            "fields": {},
+                                                                            "inputs": {
+                                                                              "PIN": {
+                                                                                "shadow": {
+                                                                                  "type": "pin",
+                                                                                  "fields": {
+                                                                                    "PIN": "9"
+                                                                                  },
+                                                                                  "extraState": {
+                                                                                    "use": "output"
+                                                                                  },
+                                                                                  "id": "block39",
+                                                                                  "inputs": {}
+                                                                                }
+                                                                              },
+                                                                              "VALUE": {
+                                                                                "shadow": {
+                                                                                  "type": "level",
+                                                                                  "fields": {
+                                                                                    "LEVEL": "LOW"
+                                                                                  },
+                                                                                  "id": "block40",
+                                                                                  "inputs": {}
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            "next": {
+                                                                              "block": {
+                                                                                "type": "delay",
+                                                                                "fields": {
+                                                                                  "UNIT": "ms"
+                                                                                },
+                                                                                "inputs": {
+                                                                                  "TIME": {
+                                                                                    "shadow": {
+                                                                                      "type": "number",
+                                                                                      "fields": {
+                                                                                        "NUM": 250
+                                                                                      },
+                                                                                      "id": "block42",
+                                                                                      "inputs": {}
+                                                                                    }
+                                                                                  }
+                                                                                },
+                                                                                "next": {
+                                                                                  "block": {
+                                                                                    "type": "digital_write",
+                                                                                    "fields": {},
+                                                                                    "inputs": {
+                                                                                      "PIN": {
+                                                                                        "shadow": {
+                                                                                          "type": "pin",
+                                                                                          "fields": {
+                                                                                            "PIN": "9"
+                                                                                          },
+                                                                                          "extraState": {
+                                                                                            "use": "output"
+                                                                                          },
+                                                                                          "id": "block44",
+                                                                                          "inputs": {}
+                                                                                        }
+                                                                                      },
+                                                                                      "VALUE": {
+                                                                                        "shadow": {
+                                                                                          "type": "level",
+                                                                                          "fields": {
+                                                                                            "LEVEL": "HIGH"
+                                                                                          },
+                                                                                          "id": "block45",
+                                                                                          "inputs": {}
+                                                                                        }
+                                                                                      }
+                                                                                    },
+                                                                                    "next": {
+                                                                                      "block": {
+                                                                                        "type": "delay",
+                                                                                        "fields": {
+                                                                                          "UNIT": "ms"
+                                                                                        },
+                                                                                        "inputs": {
+                                                                                          "TIME": {
+                                                                                            "shadow": {
+                                                                                              "type": "number",
+                                                                                              "fields": {
+                                                                                                "NUM": 250
+                                                                                              },
+                                                                                              "id": "block47",
+                                                                                              "inputs": {}
+                                                                                            }
+                                                                                          }
+                                                                                        },
+                                                                                        "id": "block46"
+                                                                                      }
+                                                                                    },
+                                                                                    "id": "block43"
+                                                                                  }
+                                                                                },
+                                                                                "id": "block41"
+                                                                              }
+                                                                            },
+                                                                            "id": "block38"
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "digital_write",
+                                                                          "fields": {},
+                                                                          "inputs": {
+                                                                            "PIN": {
+                                                                              "shadow": {
+                                                                                "type": "pin",
+                                                                                "fields": {
+                                                                                  "PIN": "9"
+                                                                                },
+                                                                                "extraState": {
+                                                                                  "use": "output"
+                                                                                },
+                                                                                "id": "block49",
+                                                                                "inputs": {}
+                                                                              }
+                                                                            },
+                                                                            "VALUE": {
+                                                                              "shadow": {
+                                                                                "type": "level",
+                                                                                "fields": {
+                                                                                  "LEVEL": "LOW"
+                                                                                },
+                                                                                "id": "block50",
+                                                                                "inputs": {}
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "next": {
+                                                                            "block": {
+                                                                              "type": "digital_write",
+                                                                              "fields": {},
+                                                                              "inputs": {
+                                                                                "PIN": {
+                                                                                  "shadow": {
+                                                                                    "type": "pin",
+                                                                                    "fields": {
+                                                                                      "PIN": "10"
+                                                                                    },
+                                                                                    "extraState": {
+                                                                                      "use": "output"
+                                                                                    },
+                                                                                    "id": "block52",
+                                                                                    "inputs": {}
+                                                                                  }
+                                                                                },
+                                                                                "VALUE": {
+                                                                                  "shadow": {
+                                                                                    "type": "level",
+                                                                                    "fields": {
+                                                                                      "LEVEL": "HIGH"
+                                                                                    },
+                                                                                    "id": "block53",
+                                                                                    "inputs": {}
+                                                                                  }
+                                                                                }
+                                                                              },
+                                                                              "next": {
+                                                                                "block": {
+                                                                                  "type": "delay",
+                                                                                  "fields": {
+                                                                                    "UNIT": "s"
+                                                                                  },
+                                                                                  "inputs": {
+                                                                                    "TIME": {
+                                                                                      "shadow": {
+                                                                                        "type": "number",
+                                                                                        "fields": {
+                                                                                          "NUM": 1
+                                                                                        },
+                                                                                        "id": "block55",
+                                                                                        "inputs": {}
+                                                                                      }
+                                                                                    }
+                                                                                  },
+                                                                                  "next": {
+                                                                                    "block": {
+                                                                                      "type": "digital_write",
+                                                                                      "fields": {},
+                                                                                      "inputs": {
+                                                                                        "PIN": {
+                                                                                          "shadow": {
+                                                                                            "type": "pin",
+                                                                                            "fields": {
+                                                                                              "PIN": "13"
+                                                                                            },
+                                                                                            "extraState": {
+                                                                                              "use": "output"
+                                                                                            },
+                                                                                            "id": "block57",
+                                                                                            "inputs": {}
+                                                                                          }
+                                                                                        },
+                                                                                        "VALUE": {
+                                                                                          "shadow": {
+                                                                                            "type": "level",
+                                                                                            "fields": {
+                                                                                              "LEVEL": "LOW"
+                                                                                            },
+                                                                                            "id": "block58",
+                                                                                            "inputs": {}
+                                                                                          }
+                                                                                        }
+                                                                                      },
+                                                                                      "next": {
+                                                                                        "block": {
+                                                                                          "type": "digital_write",
+                                                                                          "fields": {},
+                                                                                          "inputs": {
+                                                                                            "PIN": {
+                                                                                              "shadow": {
+                                                                                                "type": "pin",
+                                                                                                "fields": {
+                                                                                                  "PIN": "11"
+                                                                                                },
+                                                                                                "extraState": {
+                                                                                                  "use": "output"
+                                                                                                },
+                                                                                                "id": "block60",
+                                                                                                "inputs": {}
+                                                                                              }
+                                                                                            },
+                                                                                            "VALUE": {
+                                                                                              "shadow": {
+                                                                                                "type": "level",
+                                                                                                "fields": {
+                                                                                                  "LEVEL": "HIGH"
+                                                                                                },
+                                                                                                "id": "block61",
+                                                                                                "inputs": {}
+                                                                                              }
+                                                                                            }
+                                                                                          },
+                                                                                          "id": "block59"
+                                                                                        }
+                                                                                      },
+                                                                                      "id": "block56"
+                                                                                    }
+                                                                                  },
+                                                                                  "id": "block54"
+                                                                                }
+                                                                              },
+                                                                              "id": "block51"
+                                                                            }
+                                                                          },
+                                                                          "id": "block48"
+                                                                        }
+                                                                      },
+                                                                      "id": "block36"
+                                                                    }
+                                                                  },
+                                                                  "id": "block34"
+                                                                }
+                                                              },
+                                                              "id": "block31"
+                                                            }
+                                                          },
+                                                          "id": "block28"
+                                                        }
+                                                      },
+                                                      "id": "block26"
+                                                    }
+                                                  },
+                                                  "id": "block23"
+                                                }
+                                              },
+                                              "id": "block20"
+                                            }
+                                          },
+                                          "id": "block18"
+                                        }
+                                      },
+                                      "id": "block15"
+                                    }
+                                  },
+                                  "id": "block12"
+                                }
+                              },
+                              "id": "block10"
+                            }
+                          }
+                        },
+                        "extraState": {
+                          "more": 0,
+                          "other": false
+                        },
+                        "id": "block7"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "id": "loop"
+        }
+      ]
+    }
+  }
+}

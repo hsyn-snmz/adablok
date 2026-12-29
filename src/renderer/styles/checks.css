@@ -1,0 +1,87 @@
+.issue-chip {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 5;
+}
+.block-area .issue-chip {
+  /* Its list opens over the panel of blocks. */
+  z-index: 30;
+  left: 0;
+  bottom: 0;
+}
+.issue-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px 0 12px;
+  border-radius: 999px;
+  font-weight: 500;
+  color: var(--ink);
+  background: rgb(255 255 255 / 95%);
+  box-shadow: var(--shadow-float);
+}
+.issue-button:disabled {
+  opacity: 1;
+}
+.issue-button:not(:disabled):hover {
+  background: #fff;
+  box-shadow: var(--shadow-float);
+}
+.issue-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.fine .issue-mark {
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(#3cc777, #129a4e);
+}
+.warning .issue-mark {
+  color: #b45c00;
+}
+.stop .issue-mark {
+  color: #d1261d;
+}
+.issue-panel {
+  position: absolute;
+  bottom: 56px;
+  left: 0;
+  width: 380px;
+  max-height: 340px;
+  padding: 8px;
+  overflow: auto;
+  border-radius: var(--round-card);
+  background: rgb(255 255 255 / 97%);
+  box-shadow: var(--shadow-float);
+}
+.issue-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.issue-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: var(--round);
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink);
+}
+.issue-list button:hover {
+  background: rgb(27 32 54 / 7%);
+}
+
+/* Under the program, so these never cover a block. */
+.block-area .zoom-bar {
+  right: 0;
+  bottom: 0;
+}

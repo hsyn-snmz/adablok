@@ -1,0 +1,640 @@
+{
+  "parts": [
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 7,
+      "y": 479,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "drv",
+      "type": "l298n",
+      "x": 800,
+      "y": 879,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "leftWheel",
+      "type": "gear-motor",
+      "x": 780,
+      "y": 470,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "rightWheel",
+      "type": "gear-motor",
+      "x": 1028,
+      "y": 470,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "bat",
+      "type": "battery",
+      "x": 1180,
+      "y": 919,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "leftEye",
+      "type": "line-sensor",
+      "x": 175,
+      "y": 232,
+      "rotation": 0,
+      "props": {
+        "active": "HIGH",
+        "line": 0
+      }
+    },
+    {
+      "id": "rightEye",
+      "type": "line-sensor",
+      "x": 415,
+      "y": 232,
+      "rotation": 0,
+      "props": {
+        "active": "HIGH",
+        "line": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "from": {
+        "part": "uno1",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom+2"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w1",
+      "from": {
+        "part": "uno1",
+        "pin": "GND1"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-9"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w2",
+      "from": {
+        "part": "drv",
+        "pin": "out1"
+      },
+      "to": {
+        "part": "leftWheel",
+        "pin": "a"
+      },
+      "color": "#C84B05"
+    },
+    {
+      "id": "w3",
+      "from": {
+        "part": "drv",
+        "pin": "out2"
+      },
+      "to": {
+        "part": "leftWheel",
+        "pin": "b"
+      },
+      "color": "#A62B78"
+    },
+    {
+      "id": "w4",
+      "from": {
+        "part": "drv",
+        "pin": "out3"
+      },
+      "to": {
+        "part": "rightWheel",
+        "pin": "a"
+      },
+      "color": "#C84B05"
+    },
+    {
+      "id": "w5",
+      "from": {
+        "part": "drv",
+        "pin": "out4"
+      },
+      "to": {
+        "part": "rightWheel",
+        "pin": "b"
+      },
+      "color": "#A62B78"
+    },
+    {
+      "id": "w6",
+      "from": {
+        "part": "bat",
+        "pin": "plus"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "vs"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w7",
+      "from": {
+        "part": "bat",
+        "pin": "minus"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "gnd"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w8",
+      "from": {
+        "part": "uno1",
+        "pin": "GND3"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "gnd"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w9",
+      "from": {
+        "part": "uno1",
+        "pin": "5"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "ena"
+      },
+      "color": "#0B7A6B"
+    },
+    {
+      "id": "w10",
+      "from": {
+        "part": "uno1",
+        "pin": "7"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "in1"
+      },
+      "color": "#1F62B5"
+    },
+    {
+      "id": "w11",
+      "from": {
+        "part": "uno1",
+        "pin": "8"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "in2"
+      },
+      "color": "#8A6500"
+    },
+    {
+      "id": "w12",
+      "from": {
+        "part": "uno1",
+        "pin": "9"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "in3"
+      },
+      "color": "#7A3FC4"
+    },
+    {
+      "id": "w13",
+      "from": {
+        "part": "uno1",
+        "pin": "10"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "in4"
+      },
+      "color": "#17794A"
+    },
+    {
+      "id": "w14",
+      "from": {
+        "part": "uno1",
+        "pin": "6"
+      },
+      "to": {
+        "part": "drv",
+        "pin": "enb"
+      },
+      "color": "#A62B78"
+    },
+    {
+      "id": "w15",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a8"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom+6"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w16",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a9"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-7"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w17",
+      "from": {
+        "part": "uno1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "a10"
+      },
+      "color": "#0B7A6B"
+    },
+    {
+      "id": "w18",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a20"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom+17"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w19",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a21"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-18"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w20",
+      "from": {
+        "part": "uno1",
+        "pin": "3"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "a22"
+      },
+      "color": "#1F62B5"
+    }
+  ],
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "globals",
+          "fields": {},
+          "inputs": {},
+          "id": "globals"
+        },
+        {
+          "type": "setup",
+          "fields": {},
+          "inputs": {},
+          "id": "setup"
+        },
+        {
+          "type": "loop",
+          "fields": {},
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "if",
+                "fields": {},
+                "inputs": {
+                  "IF0": {
+                    "block": {
+                      "type": "line_seen",
+                      "fields": {},
+                      "inputs": {
+                        "PIN": {
+                          "shadow": {
+                            "type": "pin",
+                            "fields": {
+                              "PIN": "2"
+                            },
+                            "extraState": {
+                              "use": "input"
+                            },
+                            "id": "block3",
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "id": "block2"
+                    }
+                  },
+                  "DO0": {
+                    "block": {
+                      "type": "motor_stop",
+                      "fields": {},
+                      "inputs": {
+                        "FORWARD": {
+                          "shadow": {
+                            "type": "pin",
+                            "fields": {
+                              "PIN": "7"
+                            },
+                            "extraState": {
+                              "use": "output"
+                            },
+                            "id": "block5",
+                            "inputs": {}
+                          }
+                        },
+                        "BACKWARD": {
+                          "shadow": {
+                            "type": "pin",
+                            "fields": {
+                              "PIN": "8"
+                            },
+                            "extraState": {
+                              "use": "output"
+                            },
+                            "id": "block6",
+                            "inputs": {}
+                          }
+                        },
+                        "POWER": {
+                          "shadow": {
+                            "type": "pin",
+                            "fields": {
+                              "PIN": "5"
+                            },
+                            "extraState": {
+                              "use": "pwm"
+                            },
+                            "id": "block7",
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "id": "block4"
+                    }
+                  },
+                  "ELSE": {
+                    "block": {
+                      "type": "motor_run",
+                      "fields": {
+                        "DIRECTION": "forward"
+                      },
+                      "inputs": {
+                        "FORWARD": {
+                          "shadow": {
+                            "type": "pin",
+                            "fields": {
+                              "PIN": "7"
+                            },
+                            "extraState": {
+                              "use": "output"
+                            },
+                            "id": "block9",
+                            "inputs": {}
+                          }
+                        },
+                        "BACKWARD": {
+                          "shadow": {
+                            "type": "pin",
+                            "fields": {
+                              "PIN": "8"
+                            },
+                            "extraState": {
+                              "use": "output"
+                            },
+                            "id": "block10",
+                            "inputs": {}
+                          }
+                        },
+                        "POWER": {
+                          "shadow": {
+                            "type": "pin",
+                            "fields": {
+                              "PIN": "5"
+                            },
+                            "extraState": {
+                              "use": "pwm"
+                            },
+                            "id": "block11",
+                            "inputs": {}
+                          }
+                        },
+                        "SPEED": {
+                          "shadow": {
+                            "type": "number",
+                            "fields": {
+                              "NUM": 200
+                            },
+                            "id": "block12",
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "id": "block8"
+                    }
+                  }
+                },
+                "extraState": {
+                  "more": 0,
+                  "other": true
+                },
+                "next": {
+                  "block": {
+                    "type": "if",
+                    "fields": {},
+                    "inputs": {
+                      "IF0": {
+                        "block": {
+                          "type": "line_seen",
+                          "fields": {},
+                          "inputs": {
+                            "PIN": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "3"
+                                },
+                                "extraState": {
+                                  "use": "input"
+                                },
+                                "id": "block15",
+                                "inputs": {}
+                              }
+                            }
+                          },
+                          "id": "block14"
+                        }
+                      },
+                      "DO0": {
+                        "block": {
+                          "type": "motor_stop",
+                          "fields": {},
+                          "inputs": {
+                            "FORWARD": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "9"
+                                },
+                                "extraState": {
+                                  "use": "output"
+                                },
+                                "id": "block17",
+                                "inputs": {}
+                              }
+                            },
+                            "BACKWARD": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "10"
+                                },
+                                "extraState": {
+                                  "use": "output"
+                                },
+                                "id": "block18",
+                                "inputs": {}
+                              }
+                            },
+                            "POWER": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "6"
+                                },
+                                "extraState": {
+                                  "use": "pwm"
+                                },
+                                "id": "block19",
+                                "inputs": {}
+                              }
+                            }
+                          },
+                          "id": "block16"
+                        }
+                      },
+                      "ELSE": {
+                        "block": {
+                          "type": "motor_run",
+                          "fields": {
+                            "DIRECTION": "forward"
+                          },
+                          "inputs": {
+                            "FORWARD": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "9"
+                                },
+                                "extraState": {
+                                  "use": "output"
+                                },
+                                "id": "block21",
+                                "inputs": {}
+                              }
+                            },
+                            "BACKWARD": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "10"
+                                },
+                                "extraState": {
+                                  "use": "output"
+                                },
+                                "id": "block22",
+                                "inputs": {}
+                              }
+                            },
+                            "POWER": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "6"
+                                },
+                                "extraState": {
+                                  "use": "pwm"
+                                },
+                                "id": "block23",
+                                "inputs": {}
+                              }
+                            },
+                            "SPEED": {
+                              "shadow": {
+                                "type": "number",
+                                "fields": {
+                                  "NUM": 200
+                                },
+                                "id": "block24",
+                                "inputs": {}
+                              }
+                            }
+                          },
+                          "id": "block20"
+                        }
+                      }
+                    },
+                    "extraState": {
+                      "more": 0,
+                      "other": true
+                    },
+                    "id": "block13"
+                  }
+                },
+                "id": "block1"
+              }
+            }
+          },
+          "id": "loop"
+        }
+      ]
+    }
+  }
+}

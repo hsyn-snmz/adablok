@@ -1,0 +1,693 @@
+.simulation-section {
+  display: grid;
+  grid-template-columns: minmax(420px, 1.33fr) minmax(360px, 1fr);
+  gap: 12px;
+  height: 100%;
+  padding: 12px;
+}
+.simulation-stage {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--round-card);
+  background: linear-gradient(#fef3cd, #fee59f);
+  box-shadow: var(--shadow-card);
+}
+/* The area grows light while the program runs. */
+.simulation-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(closest-side, #fffdf0, rgb(255 253 240 / 0%)) center / 130% 130%;
+  transition: opacity 0.6s;
+}
+.simulation-stage.running::before {
+  opacity: 1;
+  animation: stage-breath 3.6s ease-in-out infinite alternate;
+}
+@keyframes stage-breath {
+  to {
+    opacity: 0.62;
+  }
+}
+.simulation-canvas {
+  position: absolute;
+  inset: 0;
+}
+.simulation-canvas > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.press-area,
+.adjust-area {
+  fill: transparent;
+  cursor: pointer;
+}
+.press-area:focus,
+.adjust-area:focus {
+  outline: none;
+}
+.press-area:focus-visible,
+[data-control='keypad']:hover,
+.adjust-area:focus-visible,
+.adjust-area:hover {
+  stroke: var(--blue);
+  stroke-width: 4;
+}
+.simulation-buttons {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 62px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgb(255 250 236 / 92%);
+  box-shadow: var(--shadow-float);
+  transform: translateX(-50%);
+}
+.simulation-buttons .start {
+  min-width: 9.5rem;
+  height: 50px;
+  font-size: 1.125rem;
+}
+.simulation-buttons .button[aria-pressed='true'] {
+  background: linear-gradient(var(--yellow-light), var(--yellow));
+  box-shadow: 0 0 0 1px var(--yellow-edge);
+}
+.simulation-buttons .divider {
+  width: 1px;
+  height: 30px;
+  background: rgb(27 32 54 / 18%);
+}
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgb(255 255 255 / 45%);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.simulation-notice {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 10px 18px;
+  border-radius: var(--round-card);
+  font-weight: 500;
+  background: #fff;
+  box-shadow: var(--shadow-float);
+  transform: translateX(-50%);
+}
+.simulation-notice svg {
+  flex: none;
+  color: #b45c00;
+}
+/* Beside the voltmeter. */
+.simulation-notice.paused {
+  right: 14px;
+  left: auto;
+  max-width: calc(100% - 14.5rem - 42px);
+  transform: none;
+}
+.simulation-notice.stop {
+  color: #fff;
+  background: linear-gradient(var(--red-light), var(--red));
+}
+.simulation-notice.stop svg {
+  color: #fff;
+}
+.part-note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: 230px;
+  padding: 6px 12px 6px 9px;
+  border-radius: var(--round);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.3;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 6px));
+  background: #fff;
+  box-shadow: var(--shadow-float);
+}
+.part-note svg {
+  flex: none;
+  color: #b45c00;
+}
+.part-note.stop svg {
+  color: #d1261d;
+}
+.part-controls {
+  position: absolute;
+  z-index: 3;
+  padding: 12px 16px 16px;
+  border-radius: var(--round-card);
+  background: rgb(255 255 255 / 97%);
+  box-shadow: var(--shadow-float);
+}
+.part-controls header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.part-controls h3 {
+  font-size: var(--text);
+  font-weight: 600;
+}
+.control-row {
+  display: block;
+  margin-top: 10px;
+}
+.control-row span,
+.control-row.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.control-row output {
+  font-weight: 600;
+}
+.control-choices {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.control-choices button {
+  width: 34px;
+  height: 34px;
+  border: 2px solid #8d97a5;
+  border-radius: var(--round-small);
+}
+.control-choices button[aria-pressed='true'] {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.control-row input {
+  width: 100%;
+  height: 30px;
+  accent-color: var(--blue);
+}
+
+.simulation-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+.simulation-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  min-height: 60px;
+  padding: 10px 10px 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.watched {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.watched h2 {
+  flex: none;
+  font-size: var(--text);
+  font-weight: 500;
+  line-height: 38px;
+}
+.watched ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 84px;
+  margin: 0;
+  padding: 1px;
+  overflow: auto;
+  list-style: none;
+}
+.watched li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 4px 0 14px;
+  border-radius: 999px;
+  font-weight: 500;
+  color: #5a2300;
+  background: #ffd2b2;
+  box-shadow: 0 0 0 1px rgb(200 90 10 / 30%);
+}
+.watched output {
+  min-width: 30px;
+  max-width: 150px;
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 28px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  background: #fff;
+}
+.watched output.changed {
+  background: #ffe27a;
+  box-shadow: 0 0 0 2px #e07b00;
+  animation: value-changed 0.9s ease-out;
+}
+@keyframes value-changed {
+  from {
+    background: #ff9d2e;
+    transform: scale(1.18);
+  }
+}
+.new-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.block-host.simulation-blocks {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.simulation-blocks .blocklyMainBackground {
+  fill: none;
+  clip-path: none;
+}
+.voltmeter {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 14.5rem;
+  padding: 9px 6px 8px 12px;
+  border-radius: var(--round);
+  color: #2a2200;
+  background: linear-gradient(#ffd23e, #f3b400);
+  box-shadow:
+    inset 0 0 0 1px rgb(120 84 0 / 35%),
+    0 4px 12px rgb(120 84 0 / 30%);
+}
+.voltmeter .digits {
+  padding: 3px 12px;
+  overflow: hidden;
+  border-radius: var(--round-small);
+  color: #17230f;
+  background: #cfe0bd;
+  box-shadow: inset 0 1px 4px rgb(20 40 0 / 45%);
+  font: 600 1.5rem/1.35 var(--font-code);
+  text-align: right;
+  white-space: nowrap;
+}
+.voltmeter .digits.words {
+  font: 500 var(--text-small) / 2.025rem var(--font);
+  text-align: center;
+}
+.voltmeter .icon-button {
+  grid-area: 1 / 2;
+}
+.voltmeter p {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 5px;
+  align-items: center;
+  margin: 6px 6px 0 2px;
+  font-size: var(--text-small);
+}
+.voltmeter p i {
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #d9362b;
+}
+.voltmeter p i.black {
+  margin-left: 8px;
+  background: #343a46;
+}
+.probe {
+  cursor: grab;
+  touch-action: none;
+}
+.probe:active {
+  cursor: grabbing;
+}
+.probe:focus {
+  outline: none;
+}
+.probe:focus-visible rect:last-child {
+  stroke: var(--blue);
+  stroke-width: 4;
+}
+.simulation-buttons .icon-button[aria-pressed='true'] {
+  background: linear-gradient(var(--yellow-light), var(--yellow));
+}
+.serial-panel {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  height: 220px;
+  padding: 6px 8px 10px 18px;
+  border-radius: var(--round-card);
+  color: #fff;
+  background: var(--night);
+}
+.serial-panel header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.serial-panel h2 {
+  margin-right: auto;
+  font-size: var(--text);
+  font-weight: 500;
+}
+.serial-panel header span {
+  margin-right: 8px;
+  font-size: var(--text-small);
+  color: #dfe3f0;
+}
+.serial-panel .icon-button:hover {
+  background: rgb(255 255 255 / 14%);
+}
+.serial-panel pre {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: auto;
+  font: 400 0.9375rem/1.45 var(--font-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.serial-panel pre i {
+  font: 400 0.9375rem/1.5 var(--font);
+  color: #b9c0d8;
+}
+.serial-panel form {
+  display: flex;
+  gap: 8px;
+  margin: 8px 6px 0 -6px;
+}
+.serial-panel input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(255 255 255 / 12%);
+  user-select: text;
+}
+.serial-panel input::placeholder {
+  color: #b9c0d8;
+}
+.serial-panel.with-graph {
+  height: 340px;
+}
+.graph {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.graph > svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  touch-action: none;
+}
+.graph > svg text {
+  font-size: var(--text-tiny);
+  fill: #dfe3f0;
+}
+.graph-line {
+  stroke: rgb(255 255 255 / 14%);
+}
+.graph-cursor {
+  stroke: rgb(255 255 255 / 60%);
+}
+.graph p {
+  position: absolute;
+  max-width: 34rem;
+  padding: 10px 10px 0 0;
+  color: #dfe3f0;
+}
+.graph ul {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 5.6rem;
+  margin: 4px 8px 0 -6px;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.graph li button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 15rem;
+  height: 2rem;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(255 255 255 / 14%);
+  font-size: var(--text-small);
+}
+.graph li button[aria-pressed='false'] {
+  color: #c3c9dd;
+  background: rgb(255 255 255 / 6%);
+}
+.graph li button svg {
+  flex: none;
+}
+.graph li b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lcd-blink {
+  animation: lcd-blink 0.8s steps(1) infinite;
+}
+@keyframes lcd-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hold-button {
+  width: 100%;
+  margin-top: 14px;
+}
+.remote {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: var(--round-card);
+  background: var(--night);
+}
+.remote button {
+  height: 44px;
+  border-radius: 999px;
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: var(--ink);
+  background: linear-gradient(#fff, #d5dbe6);
+  touch-action: none;
+}
+.remote .digit {
+  font-size: var(--text);
+  background: linear-gradient(#ffe89a, #f7c33c);
+}
+.remote button:active {
+  filter: brightness(0.86);
+}
+.keypad-keys {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 14px;
+  border-radius: var(--round-card);
+  background: #1b2130;
+}
+.keypad-keys button {
+  height: 50px;
+  border-radius: var(--round-small);
+  font-size: var(--text-title);
+  font-weight: 600;
+  color: #fff;
+  background: #cf3a32;
+  touch-action: none;
+}
+.keypad-keys .digit {
+  background: #2b72d6;
+}
+.keypad-keys button:active {
+  filter: brightness(1.25);
+}
+/* A phone with arrow keys, two switches and a box to write in. */
+.phone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+  padding: 14px;
+  border: 4px solid #232a3b;
+  border-radius: 26px;
+  background: #eef3fb;
+}
+.phone-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.phone-link i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #9aa6bd;
+}
+.phone-link.on i {
+  background: #22b765;
+}
+.phone-text {
+  height: 92px;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: var(--round-small);
+  font-size: var(--text-label);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #fff;
+}
+.phone-text.empty {
+  color: var(--ink-soft);
+}
+.phone-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  justify-content: center;
+  gap: 6px;
+}
+.phone-pad button,
+.phone-switches button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 44px;
+  border-radius: var(--round);
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(#4a9bff, #0b62dc);
+  touch-action: none;
+}
+.phone-pad small,
+.phone-switches small {
+  font-size: var(--text-small);
+  opacity: 0.85;
+}
+.phone-pad .stop {
+  background: linear-gradient(#5b6474, #2b303a);
+}
+.phone-switches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.phone-switches button:first-child {
+  background: linear-gradient(#27a35e, #0f7a3f);
+}
+.phone-switches button:last-child {
+  background: linear-gradient(#e2503f, #b32a1c);
+}
+.phone button:active {
+  filter: brightness(0.86);
+}
+.phone form {
+  display: flex;
+  gap: 6px;
+}
+.phone input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+.stick {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+.stick-pad {
+  display: grid;
+  place-items: center;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: #dfe5ef;
+  box-shadow: inset 0 3px 10px rgb(27 32 54 / 26%);
+  cursor: grab;
+  touch-action: none;
+}
+.stick-pad i {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #6b7484, #1b1f27 70%);
+  box-shadow: var(--shadow-float);
+}
+
+.simulation-program {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--round-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.simulation-program .block-host {
+  border-radius: 0;
+}
+.simulation-head .button {
+  flex: none;
+}

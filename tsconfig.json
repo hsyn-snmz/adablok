@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable", "WebWorker"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node", "vite/client", "electron-vite/node"],
+    "paths": {
+      "@shared/*": ["./src/shared/*"],
+      "@blocks/*": ["./src/blocks/*"],
+      "@parts/*": ["./src/parts/*"],
+      "@simulation/*": ["./src/simulation/*"],
+      "@locales/*": ["./src/locales/*"],
+      "@renderer/*": ["./src/renderer/*"],
+      "@examples/*": ["./examples/*"]
+    }
+  },
+  "include": ["src", "*.config.ts"]
+}

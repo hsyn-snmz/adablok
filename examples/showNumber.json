@@ -1,0 +1,173 @@
+{
+  "parts": [
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 7,
+      "y": 479,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "show",
+      "type": "tm1637",
+      "x": 820,
+      "y": 330,
+      "rotation": 0,
+      "props": {}
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "from": {
+        "part": "uno1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "show",
+        "pin": "clk"
+      },
+      "color": "#0B7A6B"
+    },
+    {
+      "id": "w1",
+      "from": {
+        "part": "uno1",
+        "pin": "3"
+      },
+      "to": {
+        "part": "show",
+        "pin": "dio"
+      },
+      "color": "#1F62B5"
+    },
+    {
+      "id": "w2",
+      "from": {
+        "part": "uno1",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom+2"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w3",
+      "from": {
+        "part": "uno1",
+        "pin": "GND1"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-9"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w4",
+      "from": {
+        "part": "show",
+        "pin": "vcc"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom+24"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w5",
+      "from": {
+        "part": "show",
+        "pin": "gnd"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-24"
+      },
+      "color": "#343A46"
+    }
+  ],
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "globals",
+          "fields": {},
+          "inputs": {},
+          "id": "globals"
+        },
+        {
+          "type": "setup",
+          "fields": {},
+          "inputs": {},
+          "id": "setup"
+        },
+        {
+          "type": "loop",
+          "fields": {},
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "tm_number",
+                "fields": {},
+                "inputs": {
+                  "CLK": {
+                    "shadow": {
+                      "type": "pin",
+                      "fields": {
+                        "PIN": "2"
+                      },
+                      "extraState": {
+                        "use": "output"
+                      },
+                      "id": "block2",
+                      "inputs": {}
+                    }
+                  },
+                  "DIO": {
+                    "shadow": {
+                      "type": "pin",
+                      "fields": {
+                        "PIN": "3"
+                      },
+                      "extraState": {
+                        "use": "output"
+                      },
+                      "id": "block3",
+                      "inputs": {}
+                    }
+                  },
+                  "VALUE": {
+                    "shadow": {
+                      "type": "number",
+                      "fields": {
+                        "NUM": 42
+                      },
+                      "id": "block4",
+                      "inputs": {}
+                    }
+                  }
+                },
+                "id": "block1"
+              }
+            }
+          },
+          "id": "loop"
+        }
+      ]
+    }
+  }
+}

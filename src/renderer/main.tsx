@@ -1,0 +1,38 @@
+import '@fontsource-variable/lexend/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/ui.css';
+import './styles/pages.css';
+import './styles/project.css';
+import './styles/circuit.css';
+import './styles/code.css';
+import './styles/checks.css';
+import './styles/simulation.css';
+import './styles/three.css';
+import './styles/upload.css';
+import './styles/tasks.css';
+import './styles/library.css';
+import { createRoot } from 'react-dom/client';
+import { App } from './app/app';
+import { setUpBlocks } from './code/setup';
+import { watchBoards } from './stores/board';
+import { watchProject } from './stores/checks';
+import { useNav } from './stores/nav';
+import { saveNow } from './stores/project';
+import { startTask, watchTask } from './stores/task';
+import { useSettings } from './stores/settings';
+
+window.api.app.onBeforeClose(saveNow);
+await useSettings.getState().load();
+setUpBlocks();
+watchProject();
+watchTask();
+watchBoards();
+window.api.app.onIntroEnded(async (firstTask) => {
+  await useSettings.getState().load();
+  if (!firstTask) return;
+  useNav.getState().showSettings(false);
+  await startTask('led');
+});
+createRoot(document.getElementById('root')!).render(<App />);

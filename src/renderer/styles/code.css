@@ -1,0 +1,563 @@
+.code-section {
+  display: flex;
+  gap: 12px;
+  height: 100%;
+  padding: 12px;
+}
+/* A narrow strip: the picture of a group with its name below. */
+.block-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: none;
+  width: 6.9rem;
+}
+.block-groups .segmented button {
+  flex: 1;
+  padding: 0;
+  font-size: var(--text-tiny);
+}
+.group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
+  padding: 6px;
+  border-radius: var(--round-card);
+  background: rgb(255 255 255 / 62%);
+  overflow: auto;
+}
+.group-list button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 4px;
+  min-height: 60px;
+  padding: 5px 0;
+  border-radius: var(--round);
+  font-size: var(--text-tiny);
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: center;
+  transition: background 0.12s;
+}
+.group-list button > svg {
+  transition: transform 0.12s;
+}
+.group-list button:hover > svg {
+  transform: scale(1.08);
+}
+.group-list::-webkit-scrollbar {
+  display: none;
+}
+.group-list.tight button {
+  gap: 2px;
+  min-height: 48px;
+  padding: 3px 0;
+}
+.group-list button:hover {
+  background: rgb(255 255 255 / 70%);
+}
+.group-list button[aria-pressed='true'] {
+  color: var(--picked-ink);
+  font-weight: 600;
+  background: var(--picked);
+  box-shadow: 0 0 0 1.5px var(--picked-edge);
+}
+
+.block-area {
+  --menu-width: 0px;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  --foot: 58px;
+}
+.block-host {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--round-card);
+}
+.block-paper {
+  position: absolute;
+  inset: 0 0 0 var(--menu-width);
+  border-radius: var(--round-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+/* --- Blockly ------------------------------------------------------------------------------------- */
+.block-host .injectionDiv,
+.block-host .blocklySvg {
+  background: none;
+}
+.block-host .blocklyMainBackground {
+  stroke: none;
+  clip-path: inset(0 0 0 var(--menu-width) round 20px);
+}
+.block-host .blocklyFlyout {
+  border-radius: 0 0 var(--round-card) var(--round-card);
+  background: #fffdfd;
+}
+.block-host .blocklyFlyoutBackground {
+  fill: transparent;
+}
+.block-host .injectionDiv:not(.menu-scrolls) .blocklyFlyoutScrollbar {
+  display: none;
+}
+.block-host .blocklyMainWorkspaceScrollbar {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.block-host:hover .blocklyMainWorkspaceScrollbar {
+  opacity: 1;
+}
+.block-host .blocklyFlyoutLabel {
+  cursor: default;
+}
+.block-host .menu-title .blocklyFlyoutLabelText {
+  font: 600 20px var(--font);
+  fill: var(--ink);
+}
+.block-host .menu-caption .blocklyFlyoutLabelText {
+  font: 400 16px var(--font);
+  fill: var(--ink-soft);
+}
+.block-host .menu-button .blocklyFlyoutButtonBackground {
+  rx: 22px;
+  fill: #fff;
+  stroke: rgb(27 32 54 / 22%);
+}
+.block-host .menu-button .blocklyFlyoutButtonShadow {
+  fill: none;
+}
+.block-host .menu-button .blocklyText {
+  font: 600 17px var(--font);
+  fill: var(--ink);
+}
+.block-host .menu-button:hover .blocklyFlyoutButtonBackground {
+  fill: #eef3fb;
+}
+.block-host .auto-block > :not(.blocklyDraggable),
+.block-host .auto-block > .blocklyShadow,
+.block-host .detached {
+  opacity: 0.5;
+}
+.block-host .blocklyDragging {
+  opacity: 1;
+}
+/* Every block of a dragged stack has the class; the shadow belongs to the whole stack only. */
+.block-host .blocklyDragging:not(.blocklyDragging .blocklyDragging) {
+  filter: drop-shadow(0 8px 10px rgb(27 32 54 / 32%));
+}
+.block-host .blocklyDragging > .blocklyPath,
+.block-host .blocklyDragging {
+  cursor: grabbing;
+}
+.block-host .blocklyOutlinePath {
+  fill: rgb(255 255 255 / 70%) !important;
+  stroke: #6a7189;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.block-host .field-empty {
+  stroke: #6a7189;
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.board-renderer .blocklyOutlinePath {
+  fill: rgb(0 0 0 / 28%) !important;
+  stroke: #fff;
+}
+.block-host .blocklyEditableField {
+  cursor: pointer;
+}
+.block-host .board-renderer .blocklyEditableField:hover > g {
+  filter: brightness(1.12);
+}
+.block-host .blocklyEditableField:hover > g > rect:first-child,
+.block-host .blocklyEditableField:hover > rect {
+  filter: brightness(0.965);
+}
+.block-host .blocklyFieldRect,
+.block-host .blocklyNonEditableField > rect,
+.block-host .blocklyEditableField > rect {
+  fill: #fff !important;
+  stroke: none !important;
+}
+.block-host .blocklyFieldText,
+.block-host .blocklyEditableField > text {
+  fill: #1f2438 !important;
+}
+.blocklyWidgetDiv .blocklyHtmlInput {
+  border: 0;
+  border-radius: var(--round-card);
+  text-align: center;
+  color: #1f2438 !important;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--blue);
+  user-select: text;
+}
+.blocklyWidgetDiv .blocklyHtmlInput.blocklyInvalidInput {
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--red);
+}
+.blocklyDropDownDiv {
+  max-width: none;
+  padding: 8px;
+  border: 0 !important;
+  border-radius: var(--round-card);
+  background: #fff !important;
+  box-shadow:
+    0 0 0 1px rgb(27 32 54 / 12%),
+    0 12px 34px rgb(24 34 70 / 30%);
+}
+.blocklyDropDownContent {
+  max-height: min(460px, 70vh);
+  overflow: auto;
+}
+.blocklyDropDownDiv .blocklyDropDownArrow {
+  display: none;
+}
+.pick-list {
+  min-width: 150px;
+  font-family: var(--font);
+}
+.pick-title {
+  display: block;
+  margin: 10px 6px 7px;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.pick-title:first-child {
+  margin-top: 4px;
+}
+.pick-note {
+  max-width: 260px;
+  margin: 0 6px 8px;
+  font-size: var(--text-tiny);
+  line-height: 1.4;
+  color: #8a4b00;
+}
+.pick-rows {
+  display: grid;
+  gap: 3px;
+}
+.pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, auto));
+  grid-auto-columns: auto;
+  gap: 5px;
+  max-width: 290px;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 3px 13px 3px 10px;
+  border-radius: var(--round-small);
+  font-weight: 600;
+  text-align: left;
+  color: var(--ink);
+}
+.pick-grid .pick {
+  justify-content: center;
+  padding: 0 6px;
+  background: #eff1f5;
+}
+.dots-editor {
+  display: flex;
+  gap: 14px;
+  padding: 6px;
+}
+.dots-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 28px);
+  gap: 3px;
+  padding: 8px;
+  border-radius: var(--round);
+  background: #2a50e8;
+  touch-action: none;
+}
+.dots-grid button {
+  height: 28px;
+  border-radius: var(--round-mark);
+  background: rgb(0 0 0 / 22%);
+}
+.dots-grid button[aria-pressed='true'] {
+  background: #f4f8ff;
+}
+.dots-ready {
+  display: grid;
+  grid-template-columns: repeat(2, 44px);
+  align-content: start;
+  gap: 6px;
+}
+.dots-ready button {
+  display: grid;
+  place-items: center;
+  height: 50px;
+  border-radius: var(--round-small);
+  background: #2a50e8;
+}
+.dots-grid button:focus-visible,
+.dots-ready button:focus-visible {
+  outline: 3px solid #ffd35c;
+}
+.pick:hover,
+.pick:focus-visible {
+  outline: none;
+  background: #e2eaf7;
+}
+.pick[aria-selected='true'] {
+  color: var(--blue-edge);
+  background: var(--picked);
+  box-shadow: 0 0 0 1.5px var(--picked-edge);
+}
+.pick b {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 30px;
+  border-radius: var(--round-small);
+  color: #fff;
+}
+.pick img {
+  width: 28px;
+  height: 28px;
+}
+.code-editor {
+  display: block;
+  width: 440px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--round);
+  resize: none;
+  font: 500 15px/22px var(--font-code);
+  color: var(--ink);
+  background: #f3f5f9;
+  user-select: text;
+}
+.blocklyContextMenu {
+  padding: 6px;
+  border: 0;
+  border-radius: var(--round);
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(27 32 54 / 10%),
+    0 10px 30px rgb(24 34 70 / 28%);
+}
+.blocklyContextMenu .blocklyMenuItem {
+  min-width: 180px;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--round-small);
+  font: 500 0.9375rem/38px var(--font);
+  color: var(--ink);
+}
+.blocklyContextMenu .blocklyMenuItemHighlight {
+  background: #e2eaf7;
+}
+.blocklyTooltipDiv {
+  display: none !important;
+}
+
+/* --- C++ panel ----------------------------------------------------------------------------------- */
+.cpp-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 13px 8px 16px;
+  border-radius: var(--round-card);
+  color: #fff;
+  background: var(--night);
+  box-shadow: var(--shadow-card);
+}
+.cpp-lines {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.cpp-lines button {
+  display: block;
+  min-width: 100%;
+  min-height: 25px;
+  padding: 0 12px;
+  text-align: left;
+  white-space: pre;
+  font: 400 0.84375rem/25px var(--font-code);
+  font-variant-ligatures: none;
+  color: #fff;
+}
+.cpp-lines button:not(:disabled) {
+  cursor: pointer;
+}
+.cpp-lines button:not(:disabled):hover {
+  background: rgb(255 255 255 / 7%);
+}
+.cpp-lines .auto {
+  background: rgb(255 255 255 / 11%);
+}
+.cpp-lines .shown {
+  background: rgb(77 166 255 / 34%) !important;
+  box-shadow: inset 4px 0 0 #4da6ff;
+}
+.cpp-note {
+  color: #a4acc6;
+}
+.cpp-text {
+  color: #ffd68a;
+}
+.cpp-number {
+  color: #ffb59e;
+}
+.cpp-word {
+  color: #a9c7ff;
+}
+.cpp-call {
+  color: #8fe6bb;
+}
+.cpp-head {
+  color: #e3b8ff;
+}
+p.cpp-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 12px 13px;
+  font-size: var(--text-small);
+  color: #dfe3f0;
+}
+p.cpp-note i {
+  width: 22px;
+  height: 15px;
+  border-radius: var(--round-mark);
+  background: rgb(255 255 255 / 22%);
+}
+.cpp-panel footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 8px;
+}
+.cpp-panel footer .button {
+  flex: 1 1 auto;
+  padding: 0 14px;
+}
+
+/* --- Windows ------------------------------------------------------------------------------------- */
+.form {
+  display: grid;
+  gap: 18px;
+}
+.form .field small {
+  margin-top: -4px;
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.form .segmented {
+  width: 100%;
+}
+.form .segmented button {
+  flex: 1;
+  height: auto;
+  min-height: 32px;
+  padding: 4px 8px;
+  line-height: 1.15;
+}
+.form select,
+.settings-list select {
+  height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--round);
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(27 32 54 / 20%);
+}
+.form .add {
+  justify-self: start;
+}
+.form [aria-invalid='true'] {
+  box-shadow: 0 0 0 2px var(--red);
+}
+.param-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 8px;
+}
+.field-problem {
+  margin-top: 8px;
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: #a8211a;
+}
+.link {
+  margin-left: 8px;
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--blue-edge);
+}
+.push-left {
+  margin-right: auto;
+}
+.block-help p {
+  line-height: 1.55;
+}
+.block-help pre {
+  margin-top: 14px;
+  padding: 12px 16px;
+  overflow: auto;
+  border-radius: var(--round);
+  font: 400 0.9375rem/1.6 var(--font-code);
+  color: #fff;
+  background: var(--night);
+}
+.group-list svg {
+  flex: none;
+}
+
+/* The panel of blocks is drawn inside the clipped area, so its shadow lies under it. */
+.menu-paper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max(0px, calc(var(--menu-width) - 13px));
+  border-radius: var(--round-card);
+  box-shadow: var(--shadow-card);
+}
+.block-area .menu-paper,
+.block-area .block-host,
+.block-area .block-paper {
+  bottom: var(--foot);
+}
+
+/* The search over the blocks of the panel. */
+.menu-head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: max(0px, calc(var(--menu-width) - 13px));
+  padding: 12px 14px 10px;
+  border-radius: var(--round-card) var(--round-card) 0 0;
+  background: #fffdfd;
+}
+.menu-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.menu-kinds .part-group {
+  flex: 1 0 auto;
+  padding: 0 11px;
+}

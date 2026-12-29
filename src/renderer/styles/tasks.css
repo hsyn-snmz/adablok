@@ -1,0 +1,164 @@
+.top-bar:has(+ .task-strip) {
+  border-color: transparent;
+}
+.task-strip {
+  position: relative;
+  /* Its hint lies over the panels of the section. */
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 14px;
+  height: 57px;
+  margin: 0 12px 12px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: linear-gradient(#ffe07a, #ffcf4a);
+  box-shadow:
+    0 0 0 1px rgb(200 138 0 / 35%),
+    0 3px 8px rgb(120 80 0 / 18%),
+    inset 0 1px 0 rgb(255 255 255 / 70%);
+}
+.task-strip ~ .section-body {
+  border-top: 1px solid var(--line);
+}
+.task-strip .flag {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #ffd24d;
+  background: #2b2205;
+}
+.task-strip .words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.task-strip .words span {
+  font-size: var(--text-small);
+}
+.task-strip .words strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.task-strip .dots {
+  display: flex;
+  flex: none;
+  gap: 7px;
+}
+.task-strip .dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgb(43 34 5 / 28%);
+}
+.task-strip .dots .done {
+  background: #0f8a4c;
+}
+.task-strip .dots .now {
+  width: 26px;
+  background: #2b2205;
+}
+.task-strip.finished {
+  background: linear-gradient(#a5efc4, #6fdc9c);
+  box-shadow:
+    0 0 0 1px rgb(11 107 59 / 35%),
+    0 3px 8px rgb(11 80 45 / 18%),
+    inset 0 1px 0 rgb(255 255 255 / 70%);
+}
+.task-strip.finished .flag {
+  color: #fff;
+  background: var(--green);
+}
+.hint-words {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(560px, 90%);
+  padding: 14px 16px 14px 18px;
+  border-radius: var(--round-card);
+  background: #fff;
+  box-shadow: var(--shadow-sheet);
+}
+.hint-words p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.45;
+}
+.hint-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  border-radius: var(--round-card);
+  box-shadow:
+    0 0 0 4px #ffc21f,
+    0 0 0 9px rgb(255 194 31 / 40%),
+    0 0 26px 8px rgb(255 176 0 / 55%);
+  pointer-events: none;
+  animation: hint-shine 1.1s ease-in-out infinite alternate;
+}
+@keyframes hint-shine {
+  from {
+    opacity: 0.55;
+  }
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 15px;
+  border-radius: var(--round-mark);
+  opacity: 0;
+  animation: confetti-fall 2.2s cubic-bezier(0.3, 0.3, 0.7, 1);
+}
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-20px) rotate(0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(420px) rotate(620deg);
+  }
+}
+.paper-0 {
+  background: #ff7b70;
+}
+.paper-1 {
+  background: #4da6ff;
+}
+.paper-2 {
+  background: #ffc21f;
+}
+.paper-3 {
+  background: #3ccb7f;
+}
+.paper-4 {
+  background: #9b7bf0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+  .hint-ring {
+    animation: none;
+  }
+}

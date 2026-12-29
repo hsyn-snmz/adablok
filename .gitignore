@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Bundled Arduino tools and drivers: too large for the repository
+/tools/
+
+# Build output
+/out/
+/dist/
+/release/
+*.log

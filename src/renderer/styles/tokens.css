@@ -1,0 +1,56 @@
+:root {
+  --ink: #1b2036;
+  --ink-soft: #434a63;
+  --ink-faint: #5d6580;
+  --line: rgb(27 32 54 / 10%);
+
+  --blue-light: #4da6ff;
+  --blue: #0b66e4;
+  --blue-edge: #0a4fb4;
+  --green-light: #3ccb7f;
+  --green: #0f8a4c;
+  --green-edge: #0b6b3b;
+  --yellow-light: #ffdd6b;
+  --yellow: #f7b212;
+  --yellow-edge: #c88a00;
+  --red-light: #ff7b70;
+  --red: #d92f26;
+  --red-edge: #a8211a;
+
+  --circuit: #2c62d6;
+  --code: #cf3a32;
+  --simulation: #f5b91f;
+  --night: linear-gradient(#292f4f, #1b2036);
+
+  /* Corners: small marks, controls inside panels, boxes, cards, windows. Buttons are fully round (999px). */
+  --round-mark: 4px;
+  --round-small: 10px;
+  --round: 14px;
+  --round-card: 20px;
+  --round-sheet: 28px;
+
+  --shadow-button: 0 0 0 1px rgb(27 32 54 / 10%), 0 2px 4px rgb(27 32 54 / 16%), inset 0 1px 0 #fff;
+  --shadow-card: 0 0 0 1px rgb(27 32 54 / 6%), 0 6px 16px rgb(24 66 130 / 16%);
+  /* For things that lie on top of a drawing or a program. */
+  --shadow-float: 0 0 0 1px rgb(27 32 54 / 8%), 0 6px 20px rgb(27 40 80 / 22%);
+  --shadow-sheet: 0 0 0 1px rgb(27 32 54 / 10%), 0 24px 60px rgb(20 34 70 / 38%);
+
+  --font: 'Lexend Variable', 'Segoe UI', sans-serif;
+  --font-code: 'JetBrains Mono Variable', Consolas, monospace;
+
+  --text-tiny: 0.8125rem;
+  --text-small: 0.875rem;
+  --text-label: 0.9375rem;
+  --text: 1rem;
+  --text-title: 1.25rem;
+  --text-page: 2rem;
+
+  /* Something chosen; the full blue is kept for the main action. */
+  --picked: #dcebff;
+  --picked-edge: rgb(11 102 228 / 55%);
+  --picked-ink: #0a4fb4;
+  /* Height of buttons and fields in a row. */
+  --control: 40px;
+  --scroll-thumb: rgb(27 32 54 / 26%);
+  --scroll-thumb-hover: rgb(27 32 54 / 46%);
+}

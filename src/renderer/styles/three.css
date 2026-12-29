@@ -1,0 +1,171 @@
+.circuit-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.view-switch {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  border-radius: 999px;
+  box-shadow: var(--shadow-float);
+}
+.view-switch .segmented {
+  gap: 2px;
+  padding: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(27 32 54 / 14%);
+}
+.view-switch .segmented button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px 0 13px;
+  font-size: var(--text);
+  font-weight: 600;
+}
+.view-switch .segmented button:hover:not([aria-checked='true']) {
+  background: rgb(27 32 54 / 7%);
+}
+/* The colours of the section tabs at the top. */
+.view-switch .segmented button[aria-checked='true'] {
+  color: #fff;
+  background: linear-gradient(var(--blue-light), #0f5ed8);
+}
+.simulation-stage .view-switch .segmented button[aria-checked='true'] {
+  color: var(--ink);
+  background: linear-gradient(#ffdc69, #f6b012);
+}
+/* A circuit is only built in the drawing. */
+.edit-note {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100% - 13rem);
+  min-height: 46px;
+  padding: 6px 18px 6px 14px;
+  border-radius: 999px;
+  font-size: var(--text-label);
+  font-weight: 600;
+  text-align: left;
+  color: #5a3a00;
+  background: linear-gradient(#ffe89a, #ffd65c);
+  box-shadow: var(--shadow-float);
+}
+.edit-note:hover {
+  filter: brightness(1.04);
+}
+.edit-note svg {
+  flex: none;
+}
+.edit-note.called {
+  animation: edit-note 0.5s ease-in-out 2;
+}
+@keyframes edit-note {
+  50% {
+    box-shadow: 0 0 0 5px rgb(245 130 11 / 65%);
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edit-note.called {
+    outline: 4px solid #f5820b;
+    animation: none;
+  }
+}
+.canvas.three .three-hint {
+  top: 68px;
+}
+.three-canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.three-canvas:active {
+  cursor: grabbing;
+}
+.three-canvas canvas {
+  display: block;
+}
+.three-canvas:focus {
+  outline: none;
+}
+.three-canvas:focus-visible {
+  border-radius: var(--round-card);
+  box-shadow: inset 0 0 0 3px var(--blue);
+}
+.canvas.three {
+  background: #e4f0ff;
+}
+/* The mouse goes through to the 3D view, which knows the real shape of the parts. */
+.three-spot {
+  position: absolute;
+  border-radius: var(--round);
+  background: none;
+  pointer-events: none;
+}
+.three-spot:focus {
+  outline: none;
+}
+.three-spot:focus-visible {
+  box-shadow: 0 0 0 3px var(--blue);
+}
+.three-opening,
+.three-hint {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  padding: 8px 16px;
+  border-radius: var(--round-card);
+  font-size: var(--text-small);
+  font-weight: 500;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: var(--shadow-float);
+  transform: translateX(-50%);
+}
+.three-opening {
+  top: 45%;
+  font-size: var(--text-label);
+}
+.three-opening .spinner {
+  border-color: rgb(20 99 224 / 25%);
+  border-top-color: var(--blue);
+}
+.three-hint {
+  top: 12px;
+  left: 12px;
+  max-width: calc(100% - 13rem);
+  pointer-events: none;
+  transform: none;
+}
+.simulation-stage .three-bar {
+  top: 72px;
+  bottom: auto;
+  flex-direction: column;
+  height: auto;
+  padding: 6px 5px;
+}
+/* The view switch is at the right, the voltmeter at the left. */
+.simulation-notice,
+.simulation-notice.paused {
+  top: 70px;
+}
+.simulation-stage.three .simulation-notice {
+  top: 12px;
+  right: auto;
+  left: 12px;
+  z-index: 3;
+  max-width: calc(100% - 13rem);
+  transform: none;
+}

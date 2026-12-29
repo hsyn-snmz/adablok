@@ -1,0 +1,190 @@
+{
+  "parts": [
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "arm",
+      "type": "servo",
+      "x": 40,
+      "y": -110,
+      "rotation": 0,
+      "props": {}
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "from": {
+        "part": "uno1",
+        "pin": "9"
+      },
+      "to": {
+        "part": "arm",
+        "pin": "signal"
+      },
+      "color": "#C84B05"
+    },
+    {
+      "id": "w1",
+      "from": {
+        "part": "uno1",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "arm",
+        "pin": "vcc"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w2",
+      "from": {
+        "part": "uno1",
+        "pin": "GND1"
+      },
+      "to": {
+        "part": "arm",
+        "pin": "gnd"
+      },
+      "color": "#343A46"
+    }
+  ],
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "globals",
+          "fields": {},
+          "inputs": {},
+          "id": "globals"
+        },
+        {
+          "type": "setup",
+          "fields": {},
+          "inputs": {},
+          "id": "setup"
+        },
+        {
+          "type": "loop",
+          "fields": {},
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "servo_write",
+                "fields": {},
+                "inputs": {
+                  "PIN": {
+                    "shadow": {
+                      "type": "pin",
+                      "fields": {
+                        "PIN": "9"
+                      },
+                      "extraState": {
+                        "use": "output"
+                      },
+                      "id": "block2",
+                      "inputs": {}
+                    }
+                  },
+                  "ANGLE": {
+                    "shadow": {
+                      "type": "number",
+                      "fields": {
+                        "NUM": 0
+                      },
+                      "id": "block3",
+                      "inputs": {}
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "delay",
+                    "fields": {
+                      "UNIT": "s"
+                    },
+                    "inputs": {
+                      "TIME": {
+                        "shadow": {
+                          "type": "number",
+                          "fields": {
+                            "NUM": 1
+                          },
+                          "id": "block5",
+                          "inputs": {}
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "servo_write",
+                        "fields": {},
+                        "inputs": {
+                          "PIN": {
+                            "shadow": {
+                              "type": "pin",
+                              "fields": {
+                                "PIN": "9"
+                              },
+                              "extraState": {
+                                "use": "output"
+                              },
+                              "id": "block7",
+                              "inputs": {}
+                            }
+                          },
+                          "ANGLE": {
+                            "shadow": {
+                              "type": "number",
+                              "fields": {
+                                "NUM": 90
+                              },
+                              "id": "block8",
+                              "inputs": {}
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "delay",
+                            "fields": {
+                              "UNIT": "s"
+                            },
+                            "inputs": {
+                              "TIME": {
+                                "shadow": {
+                                  "type": "number",
+                                  "fields": {
+                                    "NUM": 1
+                                  },
+                                  "id": "block10",
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "id": "block9"
+                          }
+                        },
+                        "id": "block6"
+                      }
+                    },
+                    "id": "block4"
+                  }
+                },
+                "id": "block1"
+              }
+            }
+          },
+          "id": "loop"
+        }
+      ]
+    }
+  }
+}

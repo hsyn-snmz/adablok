@@ -1,0 +1,774 @@
+{
+  "parts": [
+    { "id": "breadboard1", "type": "breadboard", "x": 0, "y": 0, "rotation": 0, "props": {} },
+    { "id": "uno1", "type": "uno", "x": 7, "y": 479, "rotation": 0, "props": {} },
+    { "id": "r_led1", "type": "resistor", "x": 35, "y": 172, "rotation": 90, "props": { "ohms": 330 } },
+    { "id": "led1", "type": "led", "x": 35, "y": 152, "rotation": 0, "props": { "color": "green" } },
+    { "id": "r_led2", "type": "resistor", "x": 95, "y": 172, "rotation": 90, "props": { "ohms": 330 } },
+    { "id": "led2", "type": "led", "x": 95, "y": 152, "rotation": 0, "props": { "color": "green" } },
+    { "id": "r_led3", "type": "resistor", "x": 155, "y": 172, "rotation": 90, "props": { "ohms": 330 } },
+    { "id": "led3", "type": "led", "x": 155, "y": 152, "rotation": 0, "props": { "color": "green" } },
+    { "id": "r_led4", "type": "resistor", "x": 215, "y": 172, "rotation": 90, "props": { "ohms": 330 } },
+    { "id": "led4", "type": "led", "x": 215, "y": 152, "rotation": 0, "props": { "color": "green" } },
+    { "id": "pot1", "type": "potentiometer", "x": 455, "y": 232, "rotation": 0, "props": { "turn": 50 } }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "from": { "part": "uno1", "pin": "GND1" },
+      "to": { "part": "breadboard1", "pin": "bottom-9" },
+      "color": "#343A46"
+    },
+    {
+      "id": "w1",
+      "from": { "part": "uno1", "pin": "5V" },
+      "to": { "part": "breadboard1", "pin": "bottom+2" },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w2",
+      "from": { "part": "uno1", "pin": "13" },
+      "to": { "part": "breadboard1", "pin": "f3" },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w3",
+      "from": { "part": "breadboard1", "pin": "a1" },
+      "to": { "part": "breadboard1", "pin": "bottom-1" },
+      "color": "#343A46"
+    },
+    {
+      "id": "w4",
+      "from": { "part": "uno1", "pin": "12" },
+      "to": { "part": "breadboard1", "pin": "f6" },
+      "color": "#C84B05"
+    },
+    {
+      "id": "w5",
+      "from": { "part": "breadboard1", "pin": "a4" },
+      "to": { "part": "breadboard1", "pin": "bottom-4" },
+      "color": "#343A46"
+    },
+    {
+      "id": "w6",
+      "from": { "part": "uno1", "pin": "11" },
+      "to": { "part": "breadboard1", "pin": "f9" },
+      "color": "#0B7A6B"
+    },
+    {
+      "id": "w7",
+      "from": { "part": "breadboard1", "pin": "a7" },
+      "to": { "part": "breadboard1", "pin": "bottom-6" },
+      "color": "#343A46"
+    },
+    {
+      "id": "w8",
+      "from": { "part": "uno1", "pin": "10" },
+      "to": { "part": "breadboard1", "pin": "f12" },
+      "color": "#1F62B5"
+    },
+    {
+      "id": "w9",
+      "from": { "part": "breadboard1", "pin": "a10" },
+      "to": { "part": "breadboard1", "pin": "bottom-8" },
+      "color": "#343A46"
+    },
+    {
+      "id": "w10",
+      "from": { "part": "breadboard1", "pin": "a22" },
+      "to": { "part": "breadboard1", "pin": "bottom-19" },
+      "color": "#343A46"
+    },
+    {
+      "id": "w11",
+      "from": { "part": "uno1", "pin": "A0" },
+      "to": { "part": "breadboard1", "pin": "a24" },
+      "color": "#0B7A6B"
+    },
+    {
+      "id": "w12",
+      "from": { "part": "breadboard1", "pin": "a26" },
+      "to": { "part": "breadboard1", "pin": "bottom+22" },
+      "color": "#D9362B"
+    }
+  ],
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "globals",
+          "fields": {},
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "var_create",
+                "fields": { "TYPE": "int", "NAME": "$knob" },
+                "inputs": {
+                  "VALUE": { "shadow": { "type": "number", "fields": { "NUM": 0 }, "id": "block2", "inputs": {} } }
+                },
+                "id": "block1",
+                "data": "made"
+              }
+            }
+          },
+          "id": "globals"
+        },
+        { "type": "setup", "fields": {}, "inputs": {}, "id": "setup" },
+        {
+          "type": "loop",
+          "fields": {},
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "var_set",
+                "fields": { "NAME": "$knob" },
+                "inputs": {
+                  "VALUE": {
+                    "block": {
+                      "type": "pot_read",
+                      "fields": {},
+                      "inputs": {
+                        "PIN": {
+                          "shadow": {
+                            "type": "pin",
+                            "fields": { "PIN": "A0" },
+                            "extraState": { "use": "analog" },
+                            "id": "block5",
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "id": "block4"
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "if",
+                    "fields": {},
+                    "inputs": {
+                      "IF0": {
+                        "block": {
+                          "type": "compare",
+                          "fields": { "OP": "<=" },
+                          "inputs": {
+                            "A": {
+                              "block": {
+                                "type": "var_get",
+                                "fields": { "NAME": "$knob" },
+                                "inputs": {},
+                                "id": "block8"
+                              }
+                            },
+                            "B": {
+                              "shadow": { "type": "number", "fields": { "NUM": 250 }, "id": "block9", "inputs": {} }
+                            }
+                          },
+                          "id": "block7"
+                        }
+                      },
+                      "DO0": {
+                        "block": {
+                          "type": "digital_write",
+                          "fields": {},
+                          "inputs": {
+                            "PIN": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": { "PIN": "13" },
+                                "extraState": { "use": "output" },
+                                "id": "block11",
+                                "inputs": {}
+                              }
+                            },
+                            "VALUE": {
+                              "shadow": {
+                                "type": "level",
+                                "fields": { "LEVEL": "HIGH" },
+                                "id": "block12",
+                                "inputs": {}
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "digital_write",
+                              "fields": {},
+                              "inputs": {
+                                "PIN": {
+                                  "shadow": {
+                                    "type": "pin",
+                                    "fields": { "PIN": "12" },
+                                    "extraState": { "use": "output" },
+                                    "id": "block14",
+                                    "inputs": {}
+                                  }
+                                },
+                                "VALUE": {
+                                  "shadow": {
+                                    "type": "level",
+                                    "fields": { "LEVEL": "LOW" },
+                                    "id": "block15",
+                                    "inputs": {}
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "digital_write",
+                                  "fields": {},
+                                  "inputs": {
+                                    "PIN": {
+                                      "shadow": {
+                                        "type": "pin",
+                                        "fields": { "PIN": "11" },
+                                        "extraState": { "use": "output" },
+                                        "id": "block17",
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "VALUE": {
+                                      "shadow": {
+                                        "type": "level",
+                                        "fields": { "LEVEL": "LOW" },
+                                        "id": "block18",
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "digital_write",
+                                      "fields": {},
+                                      "inputs": {
+                                        "PIN": {
+                                          "shadow": {
+                                            "type": "pin",
+                                            "fields": { "PIN": "10" },
+                                            "extraState": { "use": "output" },
+                                            "id": "block20",
+                                            "inputs": {}
+                                          }
+                                        },
+                                        "VALUE": {
+                                          "shadow": {
+                                            "type": "level",
+                                            "fields": { "LEVEL": "LOW" },
+                                            "id": "block21",
+                                            "inputs": {}
+                                          }
+                                        }
+                                      },
+                                      "id": "block19"
+                                    }
+                                  },
+                                  "id": "block16"
+                                }
+                              },
+                              "id": "block13"
+                            }
+                          },
+                          "id": "block10"
+                        }
+                      }
+                    },
+                    "extraState": { "more": 0, "other": false },
+                    "next": {
+                      "block": {
+                        "type": "if",
+                        "fields": {},
+                        "inputs": {
+                          "IF0": {
+                            "block": {
+                              "type": "logic_op",
+                              "fields": { "OP": "&&" },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "compare",
+                                    "fields": { "OP": ">" },
+                                    "inputs": {
+                                      "A": {
+                                        "block": {
+                                          "type": "var_get",
+                                          "fields": { "NAME": "$knob" },
+                                          "inputs": {},
+                                          "id": "block25"
+                                        }
+                                      },
+                                      "B": {
+                                        "shadow": {
+                                          "type": "number",
+                                          "fields": { "NUM": 250 },
+                                          "id": "block26",
+                                          "inputs": {}
+                                        }
+                                      }
+                                    },
+                                    "id": "block24"
+                                  }
+                                },
+                                "B": {
+                                  "block": {
+                                    "type": "compare",
+                                    "fields": { "OP": "<=" },
+                                    "inputs": {
+                                      "A": {
+                                        "block": {
+                                          "type": "var_get",
+                                          "fields": { "NAME": "$knob" },
+                                          "inputs": {},
+                                          "id": "block28"
+                                        }
+                                      },
+                                      "B": {
+                                        "shadow": {
+                                          "type": "number",
+                                          "fields": { "NUM": 500 },
+                                          "id": "block29",
+                                          "inputs": {}
+                                        }
+                                      }
+                                    },
+                                    "id": "block27"
+                                  }
+                                }
+                              },
+                              "id": "block23"
+                            }
+                          },
+                          "DO0": {
+                            "block": {
+                              "type": "digital_write",
+                              "fields": {},
+                              "inputs": {
+                                "PIN": {
+                                  "shadow": {
+                                    "type": "pin",
+                                    "fields": { "PIN": "13" },
+                                    "extraState": { "use": "output" },
+                                    "id": "block31",
+                                    "inputs": {}
+                                  }
+                                },
+                                "VALUE": {
+                                  "shadow": {
+                                    "type": "level",
+                                    "fields": { "LEVEL": "HIGH" },
+                                    "id": "block32",
+                                    "inputs": {}
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "digital_write",
+                                  "fields": {},
+                                  "inputs": {
+                                    "PIN": {
+                                      "shadow": {
+                                        "type": "pin",
+                                        "fields": { "PIN": "12" },
+                                        "extraState": { "use": "output" },
+                                        "id": "block34",
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "VALUE": {
+                                      "shadow": {
+                                        "type": "level",
+                                        "fields": { "LEVEL": "HIGH" },
+                                        "id": "block35",
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "digital_write",
+                                      "fields": {},
+                                      "inputs": {
+                                        "PIN": {
+                                          "shadow": {
+                                            "type": "pin",
+                                            "fields": { "PIN": "11" },
+                                            "extraState": { "use": "output" },
+                                            "id": "block37",
+                                            "inputs": {}
+                                          }
+                                        },
+                                        "VALUE": {
+                                          "shadow": {
+                                            "type": "level",
+                                            "fields": { "LEVEL": "LOW" },
+                                            "id": "block38",
+                                            "inputs": {}
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "digital_write",
+                                          "fields": {},
+                                          "inputs": {
+                                            "PIN": {
+                                              "shadow": {
+                                                "type": "pin",
+                                                "fields": { "PIN": "10" },
+                                                "extraState": { "use": "output" },
+                                                "id": "block40",
+                                                "inputs": {}
+                                              }
+                                            },
+                                            "VALUE": {
+                                              "shadow": {
+                                                "type": "level",
+                                                "fields": { "LEVEL": "LOW" },
+                                                "id": "block41",
+                                                "inputs": {}
+                                              }
+                                            }
+                                          },
+                                          "id": "block39"
+                                        }
+                                      },
+                                      "id": "block36"
+                                    }
+                                  },
+                                  "id": "block33"
+                                }
+                              },
+                              "id": "block30"
+                            }
+                          }
+                        },
+                        "extraState": { "more": 0, "other": false },
+                        "next": {
+                          "block": {
+                            "type": "if",
+                            "fields": {},
+                            "inputs": {
+                              "IF0": {
+                                "block": {
+                                  "type": "logic_op",
+                                  "fields": { "OP": "&&" },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "compare",
+                                        "fields": { "OP": ">" },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "var_get",
+                                              "fields": { "NAME": "$knob" },
+                                              "inputs": {},
+                                              "id": "block45"
+                                            }
+                                          },
+                                          "B": {
+                                            "shadow": {
+                                              "type": "number",
+                                              "fields": { "NUM": 500 },
+                                              "id": "block46",
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "id": "block44"
+                                      }
+                                    },
+                                    "B": {
+                                      "block": {
+                                        "type": "compare",
+                                        "fields": { "OP": "<=" },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "var_get",
+                                              "fields": { "NAME": "$knob" },
+                                              "inputs": {},
+                                              "id": "block48"
+                                            }
+                                          },
+                                          "B": {
+                                            "shadow": {
+                                              "type": "number",
+                                              "fields": { "NUM": 750 },
+                                              "id": "block49",
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "id": "block47"
+                                      }
+                                    }
+                                  },
+                                  "id": "block43"
+                                }
+                              },
+                              "DO0": {
+                                "block": {
+                                  "type": "digital_write",
+                                  "fields": {},
+                                  "inputs": {
+                                    "PIN": {
+                                      "shadow": {
+                                        "type": "pin",
+                                        "fields": { "PIN": "13" },
+                                        "extraState": { "use": "output" },
+                                        "id": "block51",
+                                        "inputs": {}
+                                      }
+                                    },
+                                    "VALUE": {
+                                      "shadow": {
+                                        "type": "level",
+                                        "fields": { "LEVEL": "HIGH" },
+                                        "id": "block52",
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "next": {
+                                    "block": {
+                                      "type": "digital_write",
+                                      "fields": {},
+                                      "inputs": {
+                                        "PIN": {
+                                          "shadow": {
+                                            "type": "pin",
+                                            "fields": { "PIN": "12" },
+                                            "extraState": { "use": "output" },
+                                            "id": "block54",
+                                            "inputs": {}
+                                          }
+                                        },
+                                        "VALUE": {
+                                          "shadow": {
+                                            "type": "level",
+                                            "fields": { "LEVEL": "HIGH" },
+                                            "id": "block55",
+                                            "inputs": {}
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "digital_write",
+                                          "fields": {},
+                                          "inputs": {
+                                            "PIN": {
+                                              "shadow": {
+                                                "type": "pin",
+                                                "fields": { "PIN": "11" },
+                                                "extraState": { "use": "output" },
+                                                "id": "block57",
+                                                "inputs": {}
+                                              }
+                                            },
+                                            "VALUE": {
+                                              "shadow": {
+                                                "type": "level",
+                                                "fields": { "LEVEL": "HIGH" },
+                                                "id": "block58",
+                                                "inputs": {}
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "digital_write",
+                                              "fields": {},
+                                              "inputs": {
+                                                "PIN": {
+                                                  "shadow": {
+                                                    "type": "pin",
+                                                    "fields": { "PIN": "10" },
+                                                    "extraState": { "use": "output" },
+                                                    "id": "block60",
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "VALUE": {
+                                                  "shadow": {
+                                                    "type": "level",
+                                                    "fields": { "LEVEL": "LOW" },
+                                                    "id": "block61",
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "id": "block59"
+                                            }
+                                          },
+                                          "id": "block56"
+                                        }
+                                      },
+                                      "id": "block53"
+                                    }
+                                  },
+                                  "id": "block50"
+                                }
+                              }
+                            },
+                            "extraState": { "more": 0, "other": false },
+                            "next": {
+                              "block": {
+                                "type": "if",
+                                "fields": {},
+                                "inputs": {
+                                  "IF0": {
+                                    "block": {
+                                      "type": "compare",
+                                      "fields": { "OP": ">" },
+                                      "inputs": {
+                                        "A": {
+                                          "block": {
+                                            "type": "var_get",
+                                            "fields": { "NAME": "$knob" },
+                                            "inputs": {},
+                                            "id": "block64"
+                                          }
+                                        },
+                                        "B": {
+                                          "shadow": {
+                                            "type": "number",
+                                            "fields": { "NUM": 750 },
+                                            "id": "block65",
+                                            "inputs": {}
+                                          }
+                                        }
+                                      },
+                                      "id": "block63"
+                                    }
+                                  },
+                                  "DO0": {
+                                    "block": {
+                                      "type": "digital_write",
+                                      "fields": {},
+                                      "inputs": {
+                                        "PIN": {
+                                          "shadow": {
+                                            "type": "pin",
+                                            "fields": { "PIN": "13" },
+                                            "extraState": { "use": "output" },
+                                            "id": "block67",
+                                            "inputs": {}
+                                          }
+                                        },
+                                        "VALUE": {
+                                          "shadow": {
+                                            "type": "level",
+                                            "fields": { "LEVEL": "HIGH" },
+                                            "id": "block68",
+                                            "inputs": {}
+                                          }
+                                        }
+                                      },
+                                      "next": {
+                                        "block": {
+                                          "type": "digital_write",
+                                          "fields": {},
+                                          "inputs": {
+                                            "PIN": {
+                                              "shadow": {
+                                                "type": "pin",
+                                                "fields": { "PIN": "12" },
+                                                "extraState": { "use": "output" },
+                                                "id": "block70",
+                                                "inputs": {}
+                                              }
+                                            },
+                                            "VALUE": {
+                                              "shadow": {
+                                                "type": "level",
+                                                "fields": { "LEVEL": "HIGH" },
+                                                "id": "block71",
+                                                "inputs": {}
+                                              }
+                                            }
+                                          },
+                                          "next": {
+                                            "block": {
+                                              "type": "digital_write",
+                                              "fields": {},
+                                              "inputs": {
+                                                "PIN": {
+                                                  "shadow": {
+                                                    "type": "pin",
+                                                    "fields": { "PIN": "11" },
+                                                    "extraState": { "use": "output" },
+                                                    "id": "block73",
+                                                    "inputs": {}
+                                                  }
+                                                },
+                                                "VALUE": {
+                                                  "shadow": {
+                                                    "type": "level",
+                                                    "fields": { "LEVEL": "HIGH" },
+                                                    "id": "block74",
+                                                    "inputs": {}
+                                                  }
+                                                }
+                                              },
+                                              "next": {
+                                                "block": {
+                                                  "type": "digital_write",
+                                                  "fields": {},
+                                                  "inputs": {
+                                                    "PIN": {
+                                                      "shadow": {
+                                                        "type": "pin",
+                                                        "fields": { "PIN": "10" },
+                                                        "extraState": { "use": "output" },
+                                                        "id": "block76",
+                                                        "inputs": {}
+                                                      }
+                                                    },
+                                                    "VALUE": {
+                                                      "shadow": {
+                                                        "type": "level",
+                                                        "fields": { "LEVEL": "HIGH" },
+                                                        "id": "block77",
+                                                        "inputs": {}
+                                                      }
+                                                    }
+                                                  },
+                                                  "id": "block75"
+                                                }
+                                              },
+                                              "id": "block72"
+                                            }
+                                          },
+                                          "id": "block69"
+                                        }
+                                      },
+                                      "id": "block66"
+                                    }
+                                  }
+                                },
+                                "extraState": { "more": 0, "other": false },
+                                "id": "block62"
+                              }
+                            },
+                            "id": "block42"
+                          }
+                        },
+                        "id": "block22"
+                      }
+                    },
+                    "id": "block6"
+                  }
+                },
+                "id": "block3"
+              }
+            }
+          },
+          "id": "loop"
+        }
+      ]
+    }
+  }
+}

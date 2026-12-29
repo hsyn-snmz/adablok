@@ -1,0 +1,1445 @@
+{
+  "parts": [
+    {
+      "id": "breadboard1",
+      "type": "breadboard",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "uno1",
+      "type": "uno",
+      "x": 7,
+      "y": 479,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "r_bar1",
+      "type": "resistor",
+      "x": 35,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "bar1",
+      "type": "led",
+      "x": 35,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "blue"
+      }
+    },
+    {
+      "id": "r_bar2",
+      "type": "resistor",
+      "x": 95,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "bar2",
+      "type": "led",
+      "x": 95,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "blue"
+      }
+    },
+    {
+      "id": "r_bar3",
+      "type": "resistor",
+      "x": 155,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "bar3",
+      "type": "led",
+      "x": 155,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "blue"
+      }
+    },
+    {
+      "id": "r_bar4",
+      "type": "resistor",
+      "x": 215,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "bar4",
+      "type": "led",
+      "x": 215,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "blue"
+      }
+    },
+    {
+      "id": "r_bar5",
+      "type": "resistor",
+      "x": 275,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "bar5",
+      "type": "led",
+      "x": 275,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "color": "blue"
+      }
+    },
+    {
+      "id": "rgb1",
+      "type": "rgb",
+      "x": 395,
+      "y": 152,
+      "rotation": 0,
+      "props": {
+        "common": "cathode"
+      }
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "x": 395,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "r2",
+      "type": "resistor",
+      "x": 435,
+      "y": 172,
+      "rotation": 90,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "r3",
+      "type": "resistor",
+      "x": 455,
+      "y": 172,
+      "rotation": 0,
+      "props": {
+        "ohms": 330
+      }
+    },
+    {
+      "id": "soil1",
+      "type": "soil",
+      "x": 740,
+      "y": 90,
+      "rotation": 0,
+      "props": {
+        "moisture": 30
+      }
+    },
+    {
+      "id": "rel",
+      "type": "relay",
+      "x": 960,
+      "y": 330,
+      "rotation": 0,
+      "props": {
+        "active": "HIGH"
+      }
+    },
+    {
+      "id": "pump",
+      "type": "water-pump",
+      "x": 1120,
+      "y": 330,
+      "rotation": 0,
+      "props": {}
+    },
+    {
+      "id": "bat",
+      "type": "battery",
+      "x": 1340,
+      "y": 330,
+      "rotation": 0,
+      "props": {}
+    }
+  ],
+  "wires": [
+    {
+      "id": "w0",
+      "from": {
+        "part": "uno1",
+        "pin": "5V"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom+2"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w1",
+      "from": {
+        "part": "uno1",
+        "pin": "GND1"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-9"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w2",
+      "from": {
+        "part": "uno1",
+        "pin": "13"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f3"
+      },
+      "color": "#1F62B5"
+    },
+    {
+      "id": "w3",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a1"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-1"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w4",
+      "from": {
+        "part": "uno1",
+        "pin": "12"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f6"
+      },
+      "color": "#1F62B5"
+    },
+    {
+      "id": "w5",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a4"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-4"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w6",
+      "from": {
+        "part": "uno1",
+        "pin": "11"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f9"
+      },
+      "color": "#1F62B5"
+    },
+    {
+      "id": "w7",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a7"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-6"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w8",
+      "from": {
+        "part": "uno1",
+        "pin": "10"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f12"
+      },
+      "color": "#1F62B5"
+    },
+    {
+      "id": "w9",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a10"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-10"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w10",
+      "from": {
+        "part": "uno1",
+        "pin": "9"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "f15"
+      },
+      "color": "#1F62B5"
+    },
+    {
+      "id": "w11",
+      "from": {
+        "part": "breadboard1",
+        "pin": "a13"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-11"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w12",
+      "from": {
+        "part": "breadboard1",
+        "pin": "f20"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "bottom-17"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w13",
+      "from": {
+        "part": "uno1",
+        "pin": "6"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "a19"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w14",
+      "from": {
+        "part": "uno1",
+        "pin": "5"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "a21"
+      },
+      "color": "#0B7A6B"
+    },
+    {
+      "id": "w15",
+      "from": {
+        "part": "uno1",
+        "pin": "3"
+      },
+      "to": {
+        "part": "breadboard1",
+        "pin": "g27"
+      },
+      "color": "#6A48D7"
+    },
+    {
+      "id": "w16",
+      "from": {
+        "part": "breadboard1",
+        "pin": "bottom+22"
+      },
+      "to": {
+        "part": "soil1",
+        "pin": "vcc"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w17",
+      "from": {
+        "part": "breadboard1",
+        "pin": "bottom-22"
+      },
+      "to": {
+        "part": "soil1",
+        "pin": "gnd"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w18",
+      "from": {
+        "part": "uno1",
+        "pin": "A0"
+      },
+      "to": {
+        "part": "soil1",
+        "pin": "ao"
+      },
+      "color": "#0B7A6B"
+    },
+    {
+      "id": "w19",
+      "from": {
+        "part": "breadboard1",
+        "pin": "bottom-24"
+      },
+      "to": {
+        "part": "rel",
+        "pin": "gnd"
+      },
+      "color": "#343A46"
+    },
+    {
+      "id": "w20",
+      "from": {
+        "part": "breadboard1",
+        "pin": "bottom+24"
+      },
+      "to": {
+        "part": "rel",
+        "pin": "vcc"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w21",
+      "from": {
+        "part": "uno1",
+        "pin": "2"
+      },
+      "to": {
+        "part": "rel",
+        "pin": "in"
+      },
+      "color": "#A62B78"
+    },
+    {
+      "id": "w22",
+      "from": {
+        "part": "bat",
+        "pin": "plus"
+      },
+      "to": {
+        "part": "rel",
+        "pin": "com"
+      },
+      "color": "#D9362B"
+    },
+    {
+      "id": "w23",
+      "from": {
+        "part": "rel",
+        "pin": "no"
+      },
+      "to": {
+        "part": "pump",
+        "pin": "plus"
+      },
+      "color": "#C84B05"
+    },
+    {
+      "id": "w24",
+      "from": {
+        "part": "pump",
+        "pin": "minus"
+      },
+      "to": {
+        "part": "bat",
+        "pin": "minus"
+      },
+      "color": "#343A46"
+    }
+  ],
+  "blocks": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "globals",
+          "fields": {},
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "var_create",
+                "fields": {
+                  "TYPE": "int",
+                  "NAME": "$moisture"
+                },
+                "inputs": {
+                  "VALUE": {
+                    "shadow": {
+                      "type": "number",
+                      "fields": {
+                        "NUM": 0
+                      },
+                      "id": "block2",
+                      "inputs": {}
+                    }
+                  }
+                },
+                "extraState": {
+                  "kind": false
+                },
+                "id": "block1",
+                "data": "made"
+              }
+            }
+          },
+          "id": "globals"
+        },
+        {
+          "type": "setup",
+          "fields": {},
+          "inputs": {},
+          "id": "setup"
+        },
+        {
+          "type": "loop",
+          "fields": {},
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "call",
+                "fields": {
+                  "NAME": "$measure"
+                },
+                "inputs": {},
+                "extraState": {
+                  "returns": "void",
+                  "params": []
+                },
+                "next": {
+                  "block": {
+                    "type": "if",
+                    "fields": {},
+                    "inputs": {
+                      "IF0": {
+                        "block": {
+                          "type": "compare",
+                          "fields": {
+                            "OP": "<"
+                          },
+                          "inputs": {
+                            "A": {
+                              "block": {
+                                "type": "var_get",
+                                "fields": {
+                                  "NAME": "$moisture"
+                                },
+                                "inputs": {},
+                                "id": "block6"
+                              }
+                            },
+                            "B": {
+                              "shadow": {
+                                "type": "number",
+                                "fields": {
+                                  "NUM": 30
+                                },
+                                "id": "block7",
+                                "inputs": {}
+                              }
+                            }
+                          },
+                          "id": "block5"
+                        }
+                      },
+                      "DO0": {
+                        "block": {
+                          "type": "rgb_color",
+                          "fields": {
+                            "COLOR": "red"
+                          },
+                          "inputs": {
+                            "REDPIN": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "6"
+                                },
+                                "extraState": {
+                                  "use": "pwm"
+                                },
+                                "id": "block9",
+                                "inputs": {}
+                              }
+                            },
+                            "GREENPIN": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "5"
+                                },
+                                "extraState": {
+                                  "use": "pwm"
+                                },
+                                "id": "block10",
+                                "inputs": {}
+                              }
+                            },
+                            "BLUEPIN": {
+                              "shadow": {
+                                "type": "pin",
+                                "fields": {
+                                  "PIN": "3"
+                                },
+                                "extraState": {
+                                  "use": "pwm"
+                                },
+                                "id": "block11",
+                                "inputs": {}
+                              }
+                            }
+                          },
+                          "next": {
+                            "block": {
+                              "type": "delay",
+                              "fields": {
+                                "UNIT": "s"
+                              },
+                              "inputs": {
+                                "TIME": {
+                                  "shadow": {
+                                    "type": "number",
+                                    "fields": {
+                                      "NUM": 2
+                                    },
+                                    "id": "block13",
+                                    "inputs": {}
+                                  }
+                                }
+                              },
+                              "next": {
+                                "block": {
+                                  "type": "while",
+                                  "fields": {},
+                                  "inputs": {
+                                    "IF": {
+                                      "block": {
+                                        "type": "compare",
+                                        "fields": {
+                                          "OP": "<"
+                                        },
+                                        "inputs": {
+                                          "A": {
+                                            "block": {
+                                              "type": "var_get",
+                                              "fields": {
+                                                "NAME": "$moisture"
+                                              },
+                                              "inputs": {},
+                                              "id": "block16"
+                                            }
+                                          },
+                                          "B": {
+                                            "shadow": {
+                                              "type": "number",
+                                              "fields": {
+                                                "NUM": 60
+                                              },
+                                              "id": "block17",
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "id": "block15"
+                                      }
+                                    },
+                                    "DO": {
+                                      "block": {
+                                        "type": "rgb_color",
+                                        "fields": {
+                                          "COLOR": "yellow"
+                                        },
+                                        "inputs": {
+                                          "REDPIN": {
+                                            "shadow": {
+                                              "type": "pin",
+                                              "fields": {
+                                                "PIN": "6"
+                                              },
+                                              "extraState": {
+                                                "use": "pwm"
+                                              },
+                                              "id": "block19",
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "GREENPIN": {
+                                            "shadow": {
+                                              "type": "pin",
+                                              "fields": {
+                                                "PIN": "5"
+                                              },
+                                              "extraState": {
+                                                "use": "pwm"
+                                              },
+                                              "id": "block20",
+                                              "inputs": {}
+                                            }
+                                          },
+                                          "BLUEPIN": {
+                                            "shadow": {
+                                              "type": "pin",
+                                              "fields": {
+                                                "PIN": "3"
+                                              },
+                                              "extraState": {
+                                                "use": "pwm"
+                                              },
+                                              "id": "block21",
+                                              "inputs": {}
+                                            }
+                                          }
+                                        },
+                                        "next": {
+                                          "block": {
+                                            "type": "relay_set",
+                                            "fields": {
+                                              "STATE": "on"
+                                            },
+                                            "inputs": {
+                                              "PIN": {
+                                                "shadow": {
+                                                  "type": "pin",
+                                                  "fields": {
+                                                    "PIN": "2"
+                                                  },
+                                                  "extraState": {
+                                                    "use": "output"
+                                                  },
+                                                  "id": "block23",
+                                                  "inputs": {}
+                                                }
+                                              }
+                                            },
+                                            "next": {
+                                              "block": {
+                                                "type": "delay",
+                                                "fields": {
+                                                  "UNIT": "s"
+                                                },
+                                                "inputs": {
+                                                  "TIME": {
+                                                    "shadow": {
+                                                      "type": "number",
+                                                      "fields": {
+                                                        "NUM": 1
+                                                      },
+                                                      "id": "block25",
+                                                      "inputs": {}
+                                                    }
+                                                  }
+                                                },
+                                                "next": {
+                                                  "block": {
+                                                    "type": "relay_set",
+                                                    "fields": {
+                                                      "STATE": "off"
+                                                    },
+                                                    "inputs": {
+                                                      "PIN": {
+                                                        "shadow": {
+                                                          "type": "pin",
+                                                          "fields": {
+                                                            "PIN": "2"
+                                                          },
+                                                          "extraState": {
+                                                            "use": "output"
+                                                          },
+                                                          "id": "block27",
+                                                          "inputs": {}
+                                                        }
+                                                      }
+                                                    },
+                                                    "next": {
+                                                      "block": {
+                                                        "type": "repeat",
+                                                        "fields": {},
+                                                        "inputs": {
+                                                          "TIMES": {
+                                                            "shadow": {
+                                                              "type": "number",
+                                                              "fields": {
+                                                                "NUM": 5
+                                                              },
+                                                              "id": "block29",
+                                                              "inputs": {}
+                                                            }
+                                                          },
+                                                          "DO": {
+                                                            "block": {
+                                                              "type": "rgb_color",
+                                                              "fields": {
+                                                                "COLOR": "off"
+                                                              },
+                                                              "inputs": {
+                                                                "REDPIN": {
+                                                                  "shadow": {
+                                                                    "type": "pin",
+                                                                    "fields": {
+                                                                      "PIN": "6"
+                                                                    },
+                                                                    "extraState": {
+                                                                      "use": "pwm"
+                                                                    },
+                                                                    "id": "block31",
+                                                                    "inputs": {}
+                                                                  }
+                                                                },
+                                                                "GREENPIN": {
+                                                                  "shadow": {
+                                                                    "type": "pin",
+                                                                    "fields": {
+                                                                      "PIN": "5"
+                                                                    },
+                                                                    "extraState": {
+                                                                      "use": "pwm"
+                                                                    },
+                                                                    "id": "block32",
+                                                                    "inputs": {}
+                                                                  }
+                                                                },
+                                                                "BLUEPIN": {
+                                                                  "shadow": {
+                                                                    "type": "pin",
+                                                                    "fields": {
+                                                                      "PIN": "3"
+                                                                    },
+                                                                    "extraState": {
+                                                                      "use": "pwm"
+                                                                    },
+                                                                    "id": "block33",
+                                                                    "inputs": {}
+                                                                  }
+                                                                }
+                                                              },
+                                                              "next": {
+                                                                "block": {
+                                                                  "type": "delay",
+                                                                  "fields": {
+                                                                    "UNIT": "ms"
+                                                                  },
+                                                                  "inputs": {
+                                                                    "TIME": {
+                                                                      "shadow": {
+                                                                        "type": "number",
+                                                                        "fields": {
+                                                                          "NUM": 500
+                                                                        },
+                                                                        "id": "block35",
+                                                                        "inputs": {}
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "next": {
+                                                                    "block": {
+                                                                      "type": "rgb_color",
+                                                                      "fields": {
+                                                                        "COLOR": "yellow"
+                                                                      },
+                                                                      "inputs": {
+                                                                        "REDPIN": {
+                                                                          "shadow": {
+                                                                            "type": "pin",
+                                                                            "fields": {
+                                                                              "PIN": "6"
+                                                                            },
+                                                                            "extraState": {
+                                                                              "use": "pwm"
+                                                                            },
+                                                                            "id": "block37",
+                                                                            "inputs": {}
+                                                                          }
+                                                                        },
+                                                                        "GREENPIN": {
+                                                                          "shadow": {
+                                                                            "type": "pin",
+                                                                            "fields": {
+                                                                              "PIN": "5"
+                                                                            },
+                                                                            "extraState": {
+                                                                              "use": "pwm"
+                                                                            },
+                                                                            "id": "block38",
+                                                                            "inputs": {}
+                                                                          }
+                                                                        },
+                                                                        "BLUEPIN": {
+                                                                          "shadow": {
+                                                                            "type": "pin",
+                                                                            "fields": {
+                                                                              "PIN": "3"
+                                                                            },
+                                                                            "extraState": {
+                                                                              "use": "pwm"
+                                                                            },
+                                                                            "id": "block39",
+                                                                            "inputs": {}
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      "next": {
+                                                                        "block": {
+                                                                          "type": "delay",
+                                                                          "fields": {
+                                                                            "UNIT": "ms"
+                                                                          },
+                                                                          "inputs": {
+                                                                            "TIME": {
+                                                                              "shadow": {
+                                                                                "type": "number",
+                                                                                "fields": {
+                                                                                  "NUM": 500
+                                                                                },
+                                                                                "id": "block41",
+                                                                                "inputs": {}
+                                                                              }
+                                                                            }
+                                                                          },
+                                                                          "id": "block40"
+                                                                        }
+                                                                      },
+                                                                      "id": "block36"
+                                                                    }
+                                                                  },
+                                                                  "id": "block34"
+                                                                }
+                                                              },
+                                                              "id": "block30"
+                                                            }
+                                                          }
+                                                        },
+                                                        "next": {
+                                                          "block": {
+                                                            "type": "call",
+                                                            "fields": {
+                                                              "NAME": "$measure"
+                                                            },
+                                                            "inputs": {},
+                                                            "extraState": {
+                                                              "returns": "void",
+                                                              "params": []
+                                                            },
+                                                            "id": "block42"
+                                                          }
+                                                        },
+                                                        "id": "block28"
+                                                      }
+                                                    },
+                                                    "id": "block26"
+                                                  }
+                                                },
+                                                "id": "block24"
+                                              }
+                                            },
+                                            "id": "block22"
+                                          }
+                                        },
+                                        "id": "block18"
+                                      }
+                                    }
+                                  },
+                                  "id": "block14"
+                                }
+                              },
+                              "id": "block12"
+                            }
+                          },
+                          "id": "block8"
+                        }
+                      }
+                    },
+                    "extraState": {
+                      "more": 0,
+                      "other": false
+                    },
+                    "next": {
+                      "block": {
+                        "type": "rgb_color",
+                        "fields": {
+                          "COLOR": "green"
+                        },
+                        "inputs": {
+                          "REDPIN": {
+                            "shadow": {
+                              "type": "pin",
+                              "fields": {
+                                "PIN": "6"
+                              },
+                              "extraState": {
+                                "use": "pwm"
+                              },
+                              "id": "block44",
+                              "inputs": {}
+                            }
+                          },
+                          "GREENPIN": {
+                            "shadow": {
+                              "type": "pin",
+                              "fields": {
+                                "PIN": "5"
+                              },
+                              "extraState": {
+                                "use": "pwm"
+                              },
+                              "id": "block45",
+                              "inputs": {}
+                            }
+                          },
+                          "BLUEPIN": {
+                            "shadow": {
+                              "type": "pin",
+                              "fields": {
+                                "PIN": "3"
+                              },
+                              "extraState": {
+                                "use": "pwm"
+                              },
+                              "id": "block46",
+                              "inputs": {}
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "delay",
+                            "fields": {
+                              "UNIT": "s"
+                            },
+                            "inputs": {
+                              "TIME": {
+                                "shadow": {
+                                  "type": "number",
+                                  "fields": {
+                                    "NUM": 1
+                                  },
+                                  "id": "block48",
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "id": "block47"
+                          }
+                        },
+                        "id": "block43"
+                      }
+                    },
+                    "id": "block4"
+                  }
+                },
+                "id": "block3"
+              }
+            }
+          },
+          "id": "loop"
+        },
+        {
+          "type": "function",
+          "fields": {
+            "NAME": "$measure"
+          },
+          "inputs": {
+            "DO": {
+              "block": {
+                "type": "var_set",
+                "fields": {
+                  "NAME": "$moisture"
+                },
+                "inputs": {
+                  "VALUE": {
+                    "block": {
+                      "type": "map",
+                      "fields": {},
+                      "inputs": {
+                        "VALUE": {
+                          "block": {
+                            "type": "soil_read",
+                            "fields": {},
+                            "inputs": {
+                              "PIN": {
+                                "shadow": {
+                                  "type": "pin",
+                                  "fields": {
+                                    "PIN": "A0"
+                                  },
+                                  "extraState": {
+                                    "use": "analog"
+                                  },
+                                  "id": "block53",
+                                  "inputs": {}
+                                }
+                              }
+                            },
+                            "id": "block52"
+                          }
+                        },
+                        "A": {
+                          "shadow": {
+                            "type": "number",
+                            "fields": {
+                              "NUM": 1000
+                            },
+                            "id": "block54",
+                            "inputs": {}
+                          }
+                        },
+                        "B": {
+                          "shadow": {
+                            "type": "number",
+                            "fields": {
+                              "NUM": 300
+                            },
+                            "id": "block55",
+                            "inputs": {}
+                          }
+                        },
+                        "C": {
+                          "shadow": {
+                            "type": "number",
+                            "fields": {
+                              "NUM": 0
+                            },
+                            "id": "block56",
+                            "inputs": {}
+                          }
+                        },
+                        "D": {
+                          "shadow": {
+                            "type": "number",
+                            "fields": {
+                              "NUM": 100
+                            },
+                            "id": "block57",
+                            "inputs": {}
+                          }
+                        }
+                      },
+                      "id": "block51"
+                    }
+                  }
+                },
+                "next": {
+                  "block": {
+                    "type": "digital_write",
+                    "fields": {},
+                    "inputs": {
+                      "PIN": {
+                        "shadow": {
+                          "type": "pin",
+                          "fields": {
+                            "PIN": "13"
+                          },
+                          "extraState": {
+                            "use": "output"
+                          },
+                          "id": "block59",
+                          "inputs": {}
+                        }
+                      },
+                      "VALUE": {
+                        "block": {
+                          "type": "compare",
+                          "fields": {
+                            "OP": ">"
+                          },
+                          "inputs": {
+                            "A": {
+                              "block": {
+                                "type": "var_get",
+                                "fields": {
+                                  "NAME": "$moisture"
+                                },
+                                "inputs": {},
+                                "id": "block61"
+                              }
+                            },
+                            "B": {
+                              "shadow": {
+                                "type": "number",
+                                "fields": {
+                                  "NUM": 10
+                                },
+                                "id": "block62",
+                                "inputs": {}
+                              }
+                            }
+                          },
+                          "id": "block60"
+                        }
+                      }
+                    },
+                    "next": {
+                      "block": {
+                        "type": "digital_write",
+                        "fields": {},
+                        "inputs": {
+                          "PIN": {
+                            "shadow": {
+                              "type": "pin",
+                              "fields": {
+                                "PIN": "12"
+                              },
+                              "extraState": {
+                                "use": "output"
+                              },
+                              "id": "block64",
+                              "inputs": {}
+                            }
+                          },
+                          "VALUE": {
+                            "block": {
+                              "type": "compare",
+                              "fields": {
+                                "OP": ">"
+                              },
+                              "inputs": {
+                                "A": {
+                                  "block": {
+                                    "type": "var_get",
+                                    "fields": {
+                                      "NAME": "$moisture"
+                                    },
+                                    "inputs": {},
+                                    "id": "block66"
+                                  }
+                                },
+                                "B": {
+                                  "shadow": {
+                                    "type": "number",
+                                    "fields": {
+                                      "NUM": 30
+                                    },
+                                    "id": "block67",
+                                    "inputs": {}
+                                  }
+                                }
+                              },
+                              "id": "block65"
+                            }
+                          }
+                        },
+                        "next": {
+                          "block": {
+                            "type": "digital_write",
+                            "fields": {},
+                            "inputs": {
+                              "PIN": {
+                                "shadow": {
+                                  "type": "pin",
+                                  "fields": {
+                                    "PIN": "11"
+                                  },
+                                  "extraState": {
+                                    "use": "output"
+                                  },
+                                  "id": "block69",
+                                  "inputs": {}
+                                }
+                              },
+                              "VALUE": {
+                                "block": {
+                                  "type": "compare",
+                                  "fields": {
+                                    "OP": ">"
+                                  },
+                                  "inputs": {
+                                    "A": {
+                                      "block": {
+                                        "type": "var_get",
+                                        "fields": {
+                                          "NAME": "$moisture"
+                                        },
+                                        "inputs": {},
+                                        "id": "block71"
+                                      }
+                                    },
+                                    "B": {
+                                      "shadow": {
+                                        "type": "number",
+                                        "fields": {
+                                          "NUM": 50
+                                        },
+                                        "id": "block72",
+                                        "inputs": {}
+                                      }
+                                    }
+                                  },
+                                  "id": "block70"
+                                }
+                              }
+                            },
+                            "next": {
+                              "block": {
+                                "type": "digital_write",
+                                "fields": {},
+                                "inputs": {
+                                  "PIN": {
+                                    "shadow": {
+                                      "type": "pin",
+                                      "fields": {
+                                        "PIN": "10"
+                                      },
+                                      "extraState": {
+                                        "use": "output"
+                                      },
+                                      "id": "block74",
+                                      "inputs": {}
+                                    }
+                                  },
+                                  "VALUE": {
+                                    "block": {
+                                      "type": "compare",
+                                      "fields": {
+                                        "OP": ">"
+                                      },
+                                      "inputs": {
+                                        "A": {
+                                          "block": {
+                                            "type": "var_get",
+                                            "fields": {
+                                              "NAME": "$moisture"
+                                            },
+                                            "inputs": {},
+                                            "id": "block76"
+                                          }
+                                        },
+                                        "B": {
+                                          "shadow": {
+                                            "type": "number",
+                                            "fields": {
+                                              "NUM": 70
+                                            },
+                                            "id": "block77",
+                                            "inputs": {}
+                                          }
+                                        }
+                                      },
+                                      "id": "block75"
+                                    }
+                                  }
+                                },
+                                "next": {
+                                  "block": {
+                                    "type": "digital_write",
+                                    "fields": {},
+                                    "inputs": {
+                                      "PIN": {
+                                        "shadow": {
+                                          "type": "pin",
+                                          "fields": {
+                                            "PIN": "9"
+                                          },
+                                          "extraState": {
+                                            "use": "output"
+                                          },
+                                          "id": "block79",
+                                          "inputs": {}
+                                        }
+                                      },
+                                      "VALUE": {
+                                        "block": {
+                                          "type": "compare",
+                                          "fields": {
+                                            "OP": ">"
+                                          },
+                                          "inputs": {
+                                            "A": {
+                                              "block": {
+                                                "type": "var_get",
+                                                "fields": {
+                                                  "NAME": "$moisture"
+                                                },
+                                                "inputs": {},
+                                                "id": "block81"
+                                              }
+                                            },
+                                            "B": {
+                                              "shadow": {
+                                                "type": "number",
+                                                "fields": {
+                                                  "NUM": 90
+                                                },
+                                                "id": "block82",
+                                                "inputs": {}
+                                              }
+                                            }
+                                          },
+                                          "id": "block80"
+                                        }
+                                      }
+                                    },
+                                    "id": "block78"
+                                  }
+                                },
+                                "id": "block73"
+                              }
+                            },
+                            "id": "block68"
+                          }
+                        },
+                        "id": "block63"
+                      }
+                    },
+                    "id": "block58"
+                  }
+                },
+                "id": "block50"
+              }
+            }
+          },
+          "extraState": {
+            "returns": "void",
+            "params": []
+          },
+          "id": "block49"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+# npm run installer
+appId: io.github.hsyn-snmz.adablok
+productName: Adablok
+copyright: Copyright © 2026 Hüseyin Sönmez, GPL-3.0
+directories:
+  output: release
+  buildResources: resources
+# Everything the app needs is already built into `out`.
+files:
+  - out/**
+  - package.json
+  - '!out/THIRD-PARTY-LICENSES.txt'
+  - '!node_modules/**'
+extraResources:
+  - from: tools
+    to: tools
+    filter:
+      - '**/*'
+      # Holds an id of the computer that made the installer.
+      - '!arduino/data/inventory.yaml'
+      - '!arduino/data/staging'
+      - '!arduino/data/tmp'
+      # Nothing here is needed to compile or upload, and some paths are too long for Windows: updating the app failed.
+      - '!arduino/data/packages/arduino/hardware/avr/*/firmwares'
+      - '!arduino/data/packages/arduino/hardware/avr/*/bootloaders'
+      - '!arduino/data/packages/arduino/hardware/avr/*/drivers'
+      - '!arduino/user/libraries/*/examples'
+extraFiles:
+  - from: LICENSE
+    to: LICENSE.txt
+  - from: out/THIRD-PARTY-LICENSES.txt
+    to: THIRD-PARTY-LICENSES.txt
+electronLanguages: [en-US, tr, es, pt-BR, de, fr]
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+npmRebuild: false
+publish: null
+win:
+  target:
+    - target: nsis
+      arch: x64
+  icon: resources/icon.ico
+nsis:
+  # Asks for the driver of clone boards.
+  include: resources/installer.nsh
+  artifactName: Adablok-Setup-${version}.${ext}
+  # Only for this user, so no administrator is asked.
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  installerLanguages: [en_US, tr_TR, es_ES, pt_BR, de_DE, fr_FR]
+  # Projects and settings stay when the app is removed.
+  deleteAppDataOnUninstall: false
