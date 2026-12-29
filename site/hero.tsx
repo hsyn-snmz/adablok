@@ -6,7 +6,7 @@ import type { Circuit } from '@shared/project-schema';
 import project from '@examples/parkingLights.json';
 import program from './programs/parkingLights.en.json';
 import { FAR, toneOf, UNIT } from './distance';
-import { DOWNLOAD, REPOSITORY } from './page';
+import { DOWNLOAD, REPOSITORY } from './frame';
 import type { Stage } from './stage';
 import type { Texts } from './texts';
 

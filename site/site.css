@@ -675,6 +675,43 @@ main {
   clip-path: none;
 }
 
+/* --- All blocks ---------------------------------------------------------------------------------- */
+.s-library {
+  padding: clamp(70px, 10vh, 120px) 0;
+  background: #1b2140;
+}
+.s-library .s-button {
+  margin-top: 26px;
+}
+.s-groups-place {
+  max-width: 1440px;
+  min-height: 330px;
+  margin: 34px auto 0;
+  padding: 0 clamp(16px, 4vw, 56px);
+}
+.s-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 12px;
+}
+.s-groups a {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 15px;
+  border-radius: 8px var(--round-card) var(--round-card) 8px;
+  text-decoration: none;
+}
+.s-groups a:hover {
+  filter: brightness(1.1);
+}
+.s-groups svg {
+  margin: 0 0 8px -5px;
+}
+.s-groups strong {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
 /* --- Download ------------------------------------------------------------------------------------ */
 .s-download {
   padding: clamp(70px, 11vh, 130px) 0 70px;
@@ -744,8 +781,7 @@ main {
   }
 }
 @media (width <= 620px) {
-  .s-wide,
-  .s-top nav a[href='#parts'] {
+  .s-wide {
     display: none;
   }
   .s-brand {

@@ -25,7 +25,7 @@ export function openLesson(type: string): void {
   openLibrary(lessonPage(definition(type)!.group), type);
 }
 
-function GroupIcon({ group, size }: { group: GroupId; size: number }) {
+export function GroupIcon({ group, size }: { group: GroupId; size: number }) {
   const { icon, tile, mark } = lookOf(group);
   return (
     <svg className="lesson-icon" viewBox="-6 -6 36 36" width={size} height={size}>
@@ -99,6 +99,8 @@ export function Blocks({ lesson, alone = false, marked }: { lesson: Lesson; alon
           // Long blocks take the whole width, with the C++ below them.
           if (!alone && !follows && viewer.tooWide) box.parentElement!.classList.add('wide');
           box.style.height = `${viewer.fitWidth()}px`;
+          // The website lets narrow windows push long blocks sideways.
+          box.style.setProperty('--whole', `${viewer.wholeWidth}px`);
           if (!alone && lesson.id) viewer.mark(lesson.id, 'shown');
         });
       },

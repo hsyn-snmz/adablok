@@ -1,7 +1,7 @@
 import type { SiteLanguage } from './programs';
 
 const en = {
-  nav: { parts: 'Parts', lab: 'Try it', download: 'Download', other: 'Türkçe' },
+  nav: { parts: 'Parts', blocks: 'Blocks', lab: 'Try it', download: 'Download', other: 'Türkçe' },
   hero: {
     title: ['Build the circuit.', 'Snap the blocks.', 'Watch it live.'],
     text: 'Adablok is a free app for everyone who starts with Arduino. It works without internet, and the same program runs on a real board.',
@@ -52,6 +52,17 @@ const en = {
     opening: 'Opening the simulation…',
     line: 'This block in C++',
   },
+  blocks: {
+    title: 'Every block, explained.',
+    text: 'All 154 blocks of the app: what each one does, where you use it, a small example and the same program in C++.',
+    open: 'See all blocks',
+    count: '{n} blocks',
+    groups: 'Groups of blocks',
+    search: 'Search for a block',
+    found: 'Found: {n}',
+    nothing: 'No block found. Try another word.',
+    code: 'The example in C++',
+  },
   languages: {
     title: 'The blocks speak six languages.',
     text: 'The same program, the same C++. Pick a language.',
@@ -77,7 +88,7 @@ const en = {
 export type Texts = typeof en;
 
 const tr: Texts = {
-  nav: { parts: 'Parçalar', lab: 'Dene', download: 'İndir', other: 'English' },
+  nav: { parts: 'Parçalar', blocks: 'Bloklar', lab: 'Dene', download: 'İndir', other: 'English' },
   hero: {
     title: ['Devreni kur.', 'Blokları tak.', 'Canlı izle.'],
     text: 'Adablok, Arduino’ya yeni başlayan herkes için ücretsiz bir uygulama. İnternetsiz çalışır, aynı program gerçek kartta da koşar.',
@@ -127,6 +138,17 @@ const tr: Texts = {
     },
     opening: 'Simülasyon açılıyor…',
     line: 'Bu bloğun C++ karşılığı',
+  },
+  blocks: {
+    title: 'Bütün bloklar, tek tek.',
+    text: 'Uygulamadaki 154 bloğun hepsi burada: ne yapar, nerede kullanılır, küçük bir örnek ve aynı programın C++ hâli.',
+    open: 'Bütün blokları gör',
+    count: '{n} blok',
+    groups: 'Blok grupları',
+    search: 'Blok ara',
+    found: '{n} blok bulundu',
+    nothing: 'Böyle bir blok bulunamadı. Başka bir kelime dene.',
+    code: 'Örneğin C++ hâli',
   },
   languages: {
     title: 'Bloklar altı dil konuşur.',

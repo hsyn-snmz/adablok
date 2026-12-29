@@ -31,5 +31,11 @@ export default defineConfig({
     },
   ],
   worker: { format: 'es' },
-  build: { outDir: resolve(root, '../out/site'), emptyOutDir: true, target: 'es2023', chunkSizeWarningLimit: 3000 },
+  build: {
+    outDir: resolve(root, '../out/site'),
+    emptyOutDir: true,
+    target: 'es2023',
+    chunkSizeWarningLimit: 3000,
+    rollupOptions: { input: [resolve(root, 'index.html'), resolve(root, 'blocks.html')] },
+  },
 });

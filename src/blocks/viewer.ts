@@ -34,6 +34,10 @@ export class BlockViewer {
       zoom: { controls: false, wheel: !onPage, startScale: MENU_SCALE * 0.92, maxScale: 1.6, minScale: 0.3 },
       move: { scrollbars: true, drag: true, wheel: false },
     });
+    // Blockly opens a sound channel for every program; browsers only have some, and a page shows more than a hundred.
+    const audio = this.workspace.getAudioManager() as unknown as { context?: AudioContext | undefined };
+    void audio.context?.close();
+    audio.context = undefined;
     Blockly.Events.disable();
     try {
       if (alone) refreshOutput(Blockly.serialization.blocks.append(alone, this.workspace));
@@ -56,6 +60,12 @@ export class BlockViewer {
   get tooWide(): boolean {
     const { left, right } = this.workspace.getBlocksBoundingBox();
     return (right - left) * 0.6 > this.workspace.getInjectionDiv().clientWidth;
+  }
+
+  /** The width that shows every block whole at the size of now. */
+  get wholeWidth(): number {
+    const { left, right } = this.workspace.getBlocksBoundingBox();
+    return Math.ceil((right - left) * this.workspace.scale) + 24;
   }
 
   /** Makes a program on a page small enough for its width. Returns the height it needs. */
