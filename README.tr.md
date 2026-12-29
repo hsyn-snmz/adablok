@@ -1,9 +1,24 @@
 <p align="center"><img src="src/renderer/assets/logo.svg" width="96" alt=""></p>
 <h1 align="center">Adablok</h1>
 <p align="center">Devreni kur, bloklarla kodla, çalışmasını izle, sonra gerçek Arduino’ya yükle.<br>Arduino’ya yeni başlayan herkes için.</p>
+<p align="center"><a href="https://hsyn-snmz.github.io/adablok/?lang=tr"><b>Sitede dene</b></a></p>
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
 ![Simülasyonda gezen ışık: çalışan bloğun çevresi çizilir](pictures/running-light.gif)
+
+## Kartlar
+
+![Arduino Nano, Uno ve Mega 2560 aynı ölçekte](pictures/boards.webp)
+
+Projenin kartını sen seçersin, sonradan da değiştirebilirsin. Bloklar üçünde de aynıdır.
+
+| | Nano | Uno | Mega 2560 |
+| --- | --- | --- | --- |
+| Neye uygun? | küçük devreler, breadboard’a takılır | ilk adımlar | çok parçalı projeler |
+| Dijital pin | 14 | 14 | 54 |
+| Analog pin | 8 | 6 | 16 |
+| Parlaklık ve hız pini (PWM) | 6 | 6 | 15 |
+| Program yeri | 30 KB | 31,5 KB | 248 KB |
 
 ## İndir
 
@@ -47,8 +62,6 @@ Yanlış mı buldun, kendi dilini mi eklemek istiyorsun? Bütün yazılar [`src/
 ![Aynı yaya geçidi 3D’de](pictures/three.webp)
 
 ## Parçalar ve bloklar
-
-**Kartlar:** Arduino Uno, Nano ve Mega 2560.
 
 <!-- lists -->
 ### Giriş elemanları (6)
@@ -116,7 +129,7 @@ Bir şeyleri hareket ettirir ve gereken gücü sağlarlar.
 | **Pil (9V)** | Motor gibi çok güç isteyen parçalara elektrik verir. Uçlarını birbirine değdirme. | – |
 | **5V güç kaynağı** | Prizden 5 volt verir. Kartın yetmediği parçaları besler. | – |
 
-**Bunlar da var:** Arduino Uno, Arduino Nano, Arduino Mega 2560, Direnç, Breadboard.
+**Bunlar da var:** Direnç, Breadboard.
 
 ### Kod blokları (154)
 

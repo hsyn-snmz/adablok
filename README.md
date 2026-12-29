@@ -1,9 +1,24 @@
 <p align="center"><img src="src/renderer/assets/logo.svg" width="96" alt=""></p>
 <h1 align="center">Adablok</h1>
 <p align="center">Build a circuit, code it with blocks, watch it run, then upload it to a real Arduino.<br>For everyone who starts with Arduino.</p>
+<p align="center"><a href="https://hsyn-snmz.github.io/adablok/?lang=en"><b>Try it on the website</b></a></p>
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
 ![A running light in the simulation: the block that runs is framed](pictures/running-light.gif)
+
+## Boards
+
+![Arduino Nano, Uno and Mega 2560 in the same scale](pictures/boards.webp)
+
+You choose the board for your project and can change it later. The blocks are the same on all three.
+
+| | Nano | Uno | Mega 2560 |
+| --- | --- | --- | --- |
+| Good for | small circuits, plugs into the breadboard | the first steps | projects with many parts |
+| Digital pins | 14 | 14 | 54 |
+| Analog pins | 8 | 6 | 16 |
+| Pins for brightness and speed (PWM) | 6 | 6 | 15 |
+| Room for the program | 30 KB | 31.5 KB | 248 KB |
 
 ## Download
 
@@ -47,8 +62,6 @@ Found a mistake, or want to add your language? All texts are in [`src/locales`](
 ![The same crossing in 3D](pictures/three.webp)
 
 ## Parts and blocks
-
-**Boards:** Arduino Uno, Nano and Mega 2560.
 
 <!-- lists -->
 ### Input parts (6)
@@ -116,7 +129,7 @@ They move things and supply the power for it.
 | **Battery (9V)** | Powers parts that need a lot, such as motors. Never let its ends touch each other. | – |
 | **5V supply** | Gives 5 volts from the wall socket. It feeds parts that need more than the board can give. | – |
 
-**Also used:** Arduino Uno, Arduino Nano, Arduino Mega 2560, Resistor, Breadboard.
+**Also used:** Resistor, Breadboard.
 
 ### Code blocks (154)
 
